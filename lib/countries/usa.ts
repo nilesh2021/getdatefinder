@@ -63,9 +63,9 @@ export const usa: CountryPageData = {
         "No. This page only helps you compare options. Any registration happens on the third-party dating platform you choose to visit.",
     },
     {
-      question: "Why do the buttons go to /go/ links?",
+      question: "Are the links affiliate links?",
       answer:
-        "Offer buttons use cloaked affiliate links. They open the external dating website in a new tab and may include tracking parameters so we can see which country page and placement led to the visit.",
+        "Yes. If you click an offer and later register or purchase on the external platform, we may earn a commission at no extra cost to you. See our affiliate disclosure for details.",
     },
     {
       question: "Is this site only for adults?",

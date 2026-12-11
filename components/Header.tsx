@@ -97,23 +97,25 @@ export function Header({ featured = null, ctaHref, surface = "default" }: Header
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
-            {ctaExternal ? (
-              <a
-                href={resolvedCtaHref}
-                target="_blank"
-                rel="noopener noreferrer nofollow sponsored"
-                className={`${ctaClass} hidden sm:inline-flex`}
-              >
-                {ctaLabel}
-                <ExternalLinkIcon className="h-3.5 w-3.5" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : (
-              <Link href={resolvedCtaHref} className={`${ctaClass} hidden sm:inline-flex`}>
-                {ctaLabel}
-              </Link>
-            )}
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="hidden sm:inline-flex">
+              {ctaExternal ? (
+                <a
+                  href={resolvedCtaHref}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow sponsored"
+                  className={ctaClass}
+                >
+                  {ctaLabel}
+                  <ExternalLinkIcon className="h-3.5 w-3.5" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                <Link href={resolvedCtaHref} className={ctaClass}>
+                  {ctaLabel}
+                </Link>
+              )}
+            </span>
 
             <button
               type="button"

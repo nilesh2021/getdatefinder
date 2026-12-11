@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CountryPageData } from "@/lib/countries/types";
 import { getOfferById, toPublicOffer } from "@/lib/offers";
 import { goHref } from "@/lib/tracking";
+import { countryChooser } from "@/lib/countries";
 import { affiliateDisclosureShort, footerLinks, siteConfig } from "@/lib/site";
 import { Container } from "@/components/Container";
 import { Header } from "@/components/Header";
@@ -204,7 +205,44 @@ export function CountryPage({ data }: CountryPageProps) {
               Scan focus, pace and vibe, then open the platform from the row button.
             </p>
 
-            <div className="-mx-5 mt-8 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            {/* Mobile: stacked comparison cards */}
+            <ul className="mt-8 grid grid-cols-1 gap-4 sm:hidden">
+              {resolvedOffers.map(({ copy, offer }) => (
+                <li
+                  key={offer.id}
+                  className="rounded-2xl border border-hairline bg-surface px-5 py-5"
+                >
+                  <p className="font-display text-xl font-medium text-ink-900">{offer.name}</p>
+                  <dl className="mt-4 space-y-2 text-sm text-ink-700">
+                    <div className="flex justify-between gap-3">
+                      <dt className="font-semibold text-brand-700">Focus</dt>
+                      <dd className="text-right">{copy.comparison.focus}</dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt className="font-semibold text-brand-700">Pace</dt>
+                      <dd className="text-right">{copy.comparison.pace}</dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt className="font-semibold text-brand-700">Vibe</dt>
+                      <dd className="text-right">{copy.comparison.vibe}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={goHref(offer.id, country, "table")}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow sponsored"
+                    className="btn-clay mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold hover:btn-clay-hover"
+                  >
+                    Open
+                    <ExternalLinkIcon className="h-3.5 w-3.5" />
+                    <span className="sr-only"> {offer.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            {/* sm+: comparison table */}
+            <div className="relative mt-8 hidden overflow-x-auto sm:block">
               <table className="min-w-[36rem] w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-brand-400/20 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand-700">
@@ -336,6 +374,13 @@ export function CountryPage({ data }: CountryPageProps) {
                 {siteConfig.shortName}
               </Link>
             </li>
+            {countryChooser.map((item) => (
+              <li key={item.slug}>
+                <Link href={item.href} className="hover:text-ink-900">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             {footerLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-ink-900">

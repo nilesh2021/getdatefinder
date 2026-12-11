@@ -5,6 +5,18 @@
  * URL stays cloaked. Tracking sub-IDs are appended only at redirect time.
  */
 
+const ALLOWED_COUNTRIES = new Set(["usa", "germany", "uk", "canada", "home"]);
+
+const ALLOWED_PLACEMENTS = new Set([
+  "hero",
+  "card",
+  "table",
+  "bottom",
+  "niche",
+  "header",
+  "home_card",
+]);
+
 export type GoPlacement =
   | "hero"
   | "card"
@@ -15,6 +27,16 @@ export type GoPlacement =
   | "header"
   | "unknown";
 
+function normalizeCountry(value: string | null | undefined): string {
+  const trimmed = value?.trim().toLowerCase() ?? "";
+  return ALLOWED_COUNTRIES.has(trimmed) ? trimmed : "home";
+}
+
+function normalizePlacement(value: string | null | undefined): string {
+  const trimmed = value?.trim().toLowerCase() ?? "";
+  return ALLOWED_PLACEMENTS.has(trimmed) ? trimmed : "unknown";
+}
+
 /** Build a cloaked /go link with country + placement query params. */
 export function goHref(
   slug: string,
@@ -22,8 +44,8 @@ export function goHref(
   placement: string = "unknown",
 ): string {
   const params = new URLSearchParams({
-    country,
-    placement,
+    country: normalizeCountry(country),
+    placement: normalizePlacement(placement),
   });
   return `/go/${slug}?${params.toString()}`;
 }
@@ -39,7 +61,7 @@ export function buildTrackedAffiliateUrl(
 ): string {
   const url = new URL(baseUrl);
   url.searchParams.set("aff_sub2", "getdatefinder");
-  url.searchParams.set("aff_sub3", country && country.trim() ? country.trim() : "home");
-  url.searchParams.set("aff_sub4", placement && placement.trim() ? placement.trim() : "unknown");
+  url.searchParams.set("aff_sub3", normalizeCountry(country));
+  url.searchParams.set("aff_sub4", normalizePlacement(placement));
   return url.toString();
 }
