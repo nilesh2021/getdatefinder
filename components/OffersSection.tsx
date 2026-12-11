@@ -182,7 +182,7 @@ export function OffersSection({
 
                 <Link
 
-                  href={`/go/${featuredId}`}
+                  href={`/go/${featuredId}?country=home&placement=offers_note`}
 
                   className={`font-semibold underline underline-offset-2 ${
                     tone === "usa-dark"

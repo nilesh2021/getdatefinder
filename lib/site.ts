@@ -21,8 +21,9 @@ export type NavLink = { label: string; href: string };
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
+  { label: "Countries", href: "/#countries" },
   { label: "Dating Offers", href: "/#offers" },
-  { label: "How It Works", href: "/#how-it-works" },
+  { label: "AI Companions", href: "/#ai-companions" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -42,9 +43,9 @@ export const features: Feature[] = [
     icon: "scale",
   },
   {
-    title: "Country-specific availability",
+    title: "Country shortlists",
     description:
-      "Offer links route you to the version of the platform that is available in your region where supported.",
+      "Open USA, Germany, UK or Canada pages for a focused set of offers with tracked links for that market.",
     icon: "globe",
   },
   {
@@ -101,7 +102,7 @@ export const faqs: Faq[] = [
   {
     question: "Are offers available in my country?",
     answer:
-      "Availability varies by platform and region. Most links automatically direct you to the version available where you are, but some platforms may not operate in every country.",
+      "Use the country pages for the USA, Germany, the UK and Canada to see a shortlist aimed at those markets. Availability can still vary on the destination platform after you click through.",
   },
 ];
 

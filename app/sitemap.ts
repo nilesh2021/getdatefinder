@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { countrySlugs } from "@/lib/countries";
 import { sexEmulatorKeywordPaths } from "@/lib/sex-emulator-keyword-landings";
 import { sexEmulatorPath } from "@/lib/sex-emulator";
 import { footerLinks, siteConfig } from "@/lib/site";
@@ -13,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...countrySlugs.map((slug) => ({
+      url: `${siteConfig.url}/${slug}`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
     {
       url: `${siteConfig.url}${sexEmulatorPath}`,
       lastModified,

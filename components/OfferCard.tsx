@@ -8,6 +8,8 @@ type OfferCardProps = {
   variant?: "editorial" | "ad";
   featured?: boolean;
   tone?: "default" | "bright" | "usa-light" | "usa-dark";
+  /** Optional tracked /go href. Defaults to /go/[id]?country=home&placement=card */
+  href?: string;
 };
 
 export function OfferCard({
@@ -15,6 +17,7 @@ export function OfferCard({
   variant = "editorial",
   featured = false,
   tone = "default",
+  href,
 }: OfferCardProps) {
   const headingId = `offer-${offer.id}-title`;
   const isAd = variant === "ad";
@@ -118,7 +121,7 @@ export function OfferCard({
 
         <div className="mt-auto pt-5 sm:pt-6">
           <a
-            href={`/go/${offer.id}`}
+            href={href ?? `/go/${offer.id}?country=home&placement=card`}
             target="_blank"
             rel="noopener noreferrer nofollow sponsored"
             className={

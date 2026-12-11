@@ -37,23 +37,14 @@ export type Offer = {
   listed?: boolean;
 };
 
-/** The general offers are promoted mostly to adults in these markets. */
-const GENERAL_REGIONS = ["USA", "Germany", "Australia"];
+/** Markets where the general adult offers are most relevant. */
+const GENERAL_REGIONS = ["USA", "Germany", "UK", "Canada", "Australia"];
+const GERMANY_REGIONS = ["Germany"];
+
+/** Homepage spotlight order (featured first). */
+export const HOME_TOP_OFFER_IDS = ["fuckfinder", "realsexclub", "singleflirt"] as const;
 
 export const offers: Offer[] = [
-  {
-    id: "realsexclub",
-    name: "RealSexClub",
-    url: "https://t.datsk5.com/358917/7964?aff_sub5=SF_006OG000004lmDN",
-    description:
-      "A casual adult dating platform for adults who want a direct, no-nonsense way to meet people online.",
-    features: ["Casual dating focus", "Quick sign-up on the platform", "Mobile friendly"],
-    category: "Casual dating",
-    tags: ["Adult"],
-    regions: GENERAL_REGIONS,
-    image: "/images/real-couple.jpg",
-    imageAlt: "Two people forming a heart shape with their hands at sunset",
-  },
   {
     id: "fuckfinder",
     name: "FuckFinder",
@@ -66,6 +57,19 @@ export const offers: Offer[] = [
     regions: GENERAL_REGIONS,
     image: "/images/real-men.jpg",
     imageAlt: "A smiling woman in a denim jacket standing against a blue wall",
+  },
+  {
+    id: "realsexclub",
+    name: "RealSexClub",
+    url: "https://t.datsk5.com/358917/7964?aff_sub5=SF_006OG000004lmDN",
+    description:
+      "A casual adult dating platform for adults who want a direct, no-nonsense way to meet people online.",
+    features: ["Casual dating focus", "Quick sign-up on the platform", "Mobile friendly"],
+    category: "Casual dating",
+    tags: ["Adult"],
+    regions: GENERAL_REGIONS,
+    image: "/images/real-couple.jpg",
+    imageAlt: "Two people forming a heart shape with their hands at sunset",
   },
   {
     id: "singleflirt",
@@ -81,6 +85,20 @@ export const offers: Offer[] = [
     imageAlt: "Portrait of a woman against a pink background",
   },
   {
+    id: "fremdgehen69",
+    name: "Fremdgehen69",
+    url: "https://t.datsk5.com/358917/5282/0?po=6456&aff_sub5=SF_006OG000004lmDN",
+    description:
+      "A discreet German-language adult dating platform for people open to private, no-strings encounters.",
+    features: ["Discreet profiles", "German-speaking focus", "Private messaging"],
+    category: "Discreet dating",
+    tags: ["Adult"],
+    regions: GERMANY_REGIONS,
+    listed: false,
+    image: "/images/real-couple.jpg",
+    imageAlt: "Two people forming a heart shape with their hands at sunset",
+  },
+  {
     id: "manfinder",
     name: "Manfinder",
     url: "https://t.datsk5.com/358917/6488?aff_sub5=SF_006OG000004lmDN",
@@ -90,6 +108,7 @@ export const offers: Offer[] = [
     category: "Gay dating",
     tags: ["Gay"],
     regions: GENERAL_REGIONS,
+    listed: false,
     image: "/images/real-man.jpg",
     imageAlt: "Portrait of a man in a grey sweater",
   },
@@ -278,4 +297,11 @@ export function toPublicOffer(offer: Offer): PublicOffer {
 
 export function getOfferById(id: string): Offer | undefined {
   return offers.find((offer) => offer.id === id);
+}
+
+/** Resolve offer catalogue entries in the given order. Skips unknown ids. */
+export function getOffersByIds(ids: readonly string[]): Offer[] {
+  return ids
+    .map((id) => getOfferById(id))
+    .filter((offer): offer is Offer => Boolean(offer));
 }

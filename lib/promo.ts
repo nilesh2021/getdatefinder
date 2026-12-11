@@ -1,4 +1,5 @@
 import type { PublicOffer } from "@/lib/offers";
+import { goHref } from "@/lib/tracking";
 
 export type PromoCta = {
   name: string;
@@ -6,10 +7,14 @@ export type PromoCta = {
   id: string;
 };
 
-export function toPromoCta(offer: PublicOffer): PromoCta {
+export function toPromoCta(
+  offer: PublicOffer,
+  country: string = "home",
+  placement: string = "unknown",
+): PromoCta {
   return {
     id: offer.id,
     name: offer.name,
-    href: `/go/${offer.id}`,
+    href: goHref(offer.id, country, placement),
   };
 }

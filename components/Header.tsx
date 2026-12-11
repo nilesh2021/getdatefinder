@@ -10,11 +10,13 @@ import { CloseIcon, ExternalLinkIcon, MenuIcon } from "@/components/Icons";
 
 type HeaderProps = {
   featured?: PublicOffer | null;
+  /** Override the header CTA href (e.g. tracked /go link). */
+  ctaHref?: string;
   /** Light page shell — frosted white bar and dark wordmark. */
   surface?: "default" | "bright";
 };
 
-export function Header({ featured = null, surface = "default" }: HeaderProps) {
+export function Header({ featured = null, ctaHref, surface = "default" }: HeaderProps) {
   const isBright = surface === "bright";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -42,9 +44,11 @@ export function Header({ featured = null, surface = "default" }: HeaderProps) {
 
   const close = () => setOpen(false);
 
-  const ctaHref = featured ? `/go/${featured.id}` : "/#offers";
-  const ctaExternal = Boolean(featured);
-  const ctaLabel = featured ? `Visit ${featured.name}` : "Explore Offers";
+  const resolvedCtaHref =
+    ctaHref ??
+    (featured ? `/go/${featured.id}?country=home&placement=header` : "/#countries");
+  const ctaExternal = Boolean(featured) || Boolean(ctaHref?.startsWith("/go/"));
+  const ctaLabel = featured ? `Visit ${featured.name}` : "Choose country";
 
   const ctaClass = isBright
     ? "btn-usa-base btn-usa-primary gap-1.5 whitespace-nowrap px-4 py-2.5 text-sm hover:-translate-y-px hover:btn-usa-primary-hover active:translate-y-0 sm:px-5 sm:py-3"
@@ -96,7 +100,7 @@ export function Header({ featured = null, surface = "default" }: HeaderProps) {
           <div className="flex items-center gap-2">
             {ctaExternal ? (
               <a
-                href={ctaHref}
+                href={resolvedCtaHref}
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
                 className={`${ctaClass} hidden sm:inline-flex`}
@@ -106,7 +110,7 @@ export function Header({ featured = null, surface = "default" }: HeaderProps) {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
-              <Link href={ctaHref} className={`${ctaClass} hidden sm:inline-flex`}>
+              <Link href={resolvedCtaHref} className={`${ctaClass} hidden sm:inline-flex`}>
                 {ctaLabel}
               </Link>
             )}
@@ -146,7 +150,7 @@ export function Header({ featured = null, surface = "default" }: HeaderProps) {
             <li className="pt-3">
               {ctaExternal ? (
                 <a
-                  href={ctaHref}
+                  href={resolvedCtaHref}
                   target="_blank"
                   rel="noopener noreferrer nofollow sponsored"
                   onClick={close}
@@ -156,7 +160,7 @@ export function Header({ featured = null, surface = "default" }: HeaderProps) {
                   <ExternalLinkIcon className="h-4 w-4" />
                 </a>
               ) : (
-                <Link href={ctaHref} onClick={close} className={`${ctaClass} flex w-full`}>
+                <Link href={resolvedCtaHref} onClick={close} className={`${ctaClass} flex w-full`}>
                   {ctaLabel}
                 </Link>
               )}

@@ -31,7 +31,7 @@ export function StickyOfferBar({ offer }: StickyOfferBarProps) {
     >
       <div className="mx-auto flex max-w-lg gap-2">
         <a
-          href={`/go/${offer.id}`}
+          href={`/go/${offer.id}?country=home&placement=sticky`}
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           className="btn-clay flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-3.5 text-sm font-bold hover:btn-clay-hover"

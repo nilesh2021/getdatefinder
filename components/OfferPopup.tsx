@@ -121,7 +121,7 @@ export function OfferPopup({ offer }: OfferPopupProps) {
           </ul>
           <div className="mt-6 flex flex-col gap-3">
             <a
-              href={`/go/${offer.id}`}
+              href={`/go/${offer.id}?country=home&placement=popup`}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
               className="btn-clay-lg animate-cta-glow inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-4 text-base font-bold transition-transform duration-300 hover:btn-clay-hover"

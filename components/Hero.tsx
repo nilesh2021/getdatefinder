@@ -1,18 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { PublicOffer } from "@/lib/offers";
 import { Container } from "@/components/Container";
-import { PromoCtaPair } from "@/components/PromoCtaPair";
-import { toPromoCta } from "@/lib/promo";
-import { ShieldIcon } from "@/components/Icons";
+import { ArrowRightIcon, ShieldIcon } from "@/components/Icons";
 
-type HeroProps = {
-  featured: PublicOffer | null;
-};
-
-export function Hero({ featured }: HeroProps) {
-  const promo = featured ? toPromoCta(featured) : null;
-
+export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -26,37 +17,37 @@ export function Hero({ featured }: HeroProps) {
           <div className="relative z-10 max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-brand-400/35 bg-brand-500/10 px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-brand-700">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-              Featured offer · 18+ only
+              Adult dating offers · 18+ only
             </p>
 
             <h1
               id="hero-heading"
               className="mt-6 font-display text-[2.65rem] font-medium leading-[0.95] text-ink-900 sm:text-5xl lg:text-[3.75rem]"
             >
-              Meet people online{" "}
-              <span className="text-accent-italic">tonight</span>
+              Find dating platforms by{" "}
+              <span className="text-accent-italic">country</span>
             </h1>
 
             <p className="mt-5 max-w-md text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">
-              {featured
-                ? `Jump straight to ${featured.name} or compare every dating offer below — one click, no signup on this site.`
-                : "Browse hand-picked adult dating offers and visit the platform that fits you."}
+              Pick your country for a focused shortlist, or browse the top adult dating offers
+              below. One click opens the external platform — no signup on this site.
             </p>
 
-            {promo ? (
-              <PromoCtaPair
-                promo={promo}
-                className="mt-8"
-                primaryLabel={`Start on ${promo.name}`}
-              />
-            ) : (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/#countries"
+                className="btn-clay-lg inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold hover:btn-clay-hover"
+              >
+                Choose your country
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
               <Link
                 href="/#offers"
-                className="btn-clay-lg mt-8 inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-bold"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-500/35 bg-white px-7 py-3.5 text-base font-semibold text-brand-700 shadow-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50"
               >
-                Explore offers
+                See top offers
               </Link>
-            )}
+            </div>
 
             <p className="mt-6 flex items-center gap-2.5 text-sm text-ink-500">
               <ShieldIcon className="h-4 w-4 shrink-0 text-brand-700" />
@@ -82,19 +73,17 @@ export function Hero({ featured }: HeroProps) {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/25 to-transparent"
               />
-              {featured ? (
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-brand-700">
-                    Today&apos;s pick
-                  </p>
-                  <p className="mt-2 font-display text-2xl font-medium text-ink-900 sm:text-3xl">
-                    {featured.name}
-                  </p>
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink-700">
-                    {featured.description}
-                  </p>
-                </div>
-              ) : null}
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-brand-700">
+                  USA · Germany · UK · Canada
+                </p>
+                <p className="mt-2 font-display text-2xl font-medium text-ink-900 sm:text-3xl">
+                  Country shortlists ready
+                </p>
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink-700">
+                  Compare a few offers per market, then visit the platform that fits you.
+                </p>
+              </div>
             </div>
           </div>
         </div>

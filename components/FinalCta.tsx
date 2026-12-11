@@ -1,17 +1,8 @@
-import type { PublicOffer } from "@/lib/offers";
-import { Container } from "@/components/Container";
-import { PromoCtaPair } from "@/components/PromoCtaPair";
-import { toPromoCta } from "@/lib/promo";
 import Link from "next/link";
+import { Container } from "@/components/Container";
 import { ArrowRightIcon } from "@/components/Icons";
 
-type FinalCtaProps = {
-  featured?: PublicOffer | null;
-};
-
-export function FinalCta({ featured = null }: FinalCtaProps) {
-  const promo = featured ? toPromoCta(featured) : null;
-
+export function FinalCta() {
   return (
     <section aria-labelledby="final-cta-heading" className="py-16 sm:py-24">
       <Container>
@@ -27,41 +18,35 @@ export function FinalCta({ featured = null }: FinalCtaProps) {
 
           <p className="relative inline-flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.32em] text-brand-700">
             <span aria-hidden="true" className="h-px w-8 bg-brand-400/50" />
-            Last chance to browse
+            Next step
             <span aria-hidden="true" className="h-px w-8 bg-brand-400/50" />
           </p>
           <h2
             id="final-cta-heading"
             className="relative mx-auto mt-6 max-w-2xl font-display text-4xl font-medium leading-[1.02] text-ink-900 sm:text-5xl lg:text-[3.4rem]"
           >
-            {promo ? (
-              <>
-                Ready for <span className="text-accent-italic">{promo.name}</span>?
-              </>
-            ) : (
-              <>
-                Ready to explore the dating platforms{" "}
-                <span className="text-accent-italic">available to you?</span>
-              </>
-            )}
+            Choose a <span className="text-accent-italic">country</span> and compare offers
           </h2>
           <p className="relative mx-auto mt-6 max-w-lg text-base leading-8 text-ink-600 sm:text-lg">
-            {promo
-              ? "Hit the button — you’ll land on the live site in a new tab. Or scroll up and compare every offer first."
-              : "Compare the offers above and visit the dating website that fits what you are looking for."}
+            Open USA, Germany, UK or Canada for a focused shortlist — or jump back to the top
+            dating offers on this page.
           </p>
 
-          {promo ? (
-            <PromoCtaPair promo={promo} className="relative mt-10 items-center justify-center" />
-          ) : (
+          <div className="relative mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
-              href="/#offers"
-              className="btn-clay relative mt-10 inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold transition-transform duration-300 hover:-translate-y-0.5 hover:btn-clay-hover"
+              href="/#countries"
+              className="btn-clay-lg inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold hover:btn-clay-hover"
             >
-              Explore Offers
+              Choose your country
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
-          )}
+            <Link
+              href="/#offers"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-500/35 bg-white px-7 py-3.5 text-base font-semibold text-brand-700 shadow-sm hover:bg-brand-50"
+            >
+              Browse top offers
+            </Link>
+          </div>
         </div>
       </Container>
     </section>
