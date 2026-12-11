@@ -14,14 +14,6 @@ import { Features } from "@/components/Features";
 
 import { HowItWorks } from "@/components/HowItWorks";
 
-import { CountriesByLetterList } from "@/components/country/CountriesByLetterList";
-
-import { Container } from "@/components/Container";
-
-import { SectionHeading } from "@/components/SectionHeading";
-
-import { countryLandings } from "@/lib/country-landings";
-
 import { Faq } from "@/components/Faq";
 
 import { FinalCta } from "@/components/FinalCta";
@@ -164,31 +156,11 @@ export default function Home() {
 
         <AffiliateStrip />
 
-        <OffersSection variant="ad" featuredOfferId={featured?.id ?? null} />
+        <OffersSection variant="ad" showFilters={false} featuredOfferId={featured?.id ?? null} />
 
         <Features promoCta={promoCta} />
 
         <HowItWorks promoCta={promoCta} />
-
-        <section aria-labelledby="countries-heading" className="scroll-mt-24 py-16 sm:py-24">
-          <Container>
-            <SectionHeading
-              id="countries-heading"
-              align="left"
-              eyebrow="Regional pages"
-              title={
-                <>
-                  Dating offers by{" "}
-                  <span className="text-accent-italic">country</span>
-                </>
-              }
-              description="Pick your country to compare free adult dating offers for your region. 18+ only."
-            />
-            <div className="mt-10">
-              <CountriesByLetterList landings={countryLandings} />
-            </div>
-          </Container>
-        </section>
 
         <Faq promoCta={promoCta} />
 

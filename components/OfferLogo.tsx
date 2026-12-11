@@ -2,11 +2,11 @@ import Image from "next/image";
 import type { Offer } from "@/lib/offers";
 
 const gradients = [
-  "from-brand-400 to-brand-700",
-  "from-brand-300 to-brand-600",
+  "from-brand-500 to-brand-700",
+  "from-brand-500 to-brand-800",
   "from-brand-600 to-brand-800",
-  "from-brand-500 to-ink-300",
-  "from-brand-700 to-ink-200",
+  "from-brand-600 to-brand-700",
+  "from-brand-700 to-brand-800",
 ];
 
 type OfferLogoProps = {
@@ -37,7 +37,7 @@ export function OfferLogo({ offer, size = 56, className = "" }: OfferLogoProps) 
       role="img"
       aria-label={`${offer.name} logo placeholder`}
       style={{ width: size, height: size, fontSize: size * 0.42 }}
-      className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${gradient} font-display font-semibold text-ink-950 ring-1 ring-brand-400/25 ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${gradient} font-display font-semibold text-white ring-1 ring-brand-400/25 ${className}`}
     >
       {initial}
     </div>

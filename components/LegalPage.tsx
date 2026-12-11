@@ -15,7 +15,7 @@ export function LegalPage({ content }: LegalPageProps) {
       <main id="main" className="flex-1 py-16 sm:py-20">
         <Container>
           <article className="mx-auto max-w-3xl">
-            <p className="flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-brand-400">
+            <p className="flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-brand-700">
               <span aria-hidden="true" className="h-px w-8 bg-brand-400/50" />
               Legal
             </p>

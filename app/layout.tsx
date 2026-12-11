@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171210",
+  themeColor: "#fffaf6",
 };
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;

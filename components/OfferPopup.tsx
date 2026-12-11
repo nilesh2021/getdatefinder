@@ -64,7 +64,7 @@ export function OfferPopup({ offer }: OfferPopupProps) {
       <button
         type="button"
         aria-label="Close featured offer"
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+        className="absolute inset-0 bg-ink-900/45 backdrop-blur-sm"
         onClick={dismiss}
       />
       <div
@@ -93,13 +93,13 @@ export function OfferPopup({ offer }: OfferPopupProps) {
             sizes="(min-width: 640px) 448px, 100vw"
             className="object-cover"
           />
-          <span className="absolute top-3 left-3 rounded-full border border-brand-300/40 bg-brand-500 px-3 py-1 text-[0.65rem] font-bold tracking-[0.16em] text-ink-950 uppercase">
+          <span className="absolute top-3 left-3 rounded-full border border-white/60 bg-brand-600 px-3 py-1 text-[0.65rem] font-bold tracking-[0.16em] text-white uppercase">
             Featured · 18+
           </span>
         </div>
 
         <div className="overflow-y-auto p-5">
-          <p className="text-[0.68rem] font-bold tracking-[0.28em] text-brand-400 uppercase">
+          <p className="text-[0.68rem] font-bold tracking-[0.28em] text-brand-700 uppercase">
             Still here? Grab this offer
           </p>
           <div className="mt-2 flex items-center gap-3">
@@ -112,7 +112,7 @@ export function OfferPopup({ offer }: OfferPopupProps) {
           <ul className="mt-4 space-y-2" aria-label={`${offer.name} key features`}>
             {features.map((feature) => (
               <li key={feature} className="flex items-start gap-2.5 text-sm text-ink-700">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-brand-400/30 text-brand-300">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-brand-400/30 text-brand-700">
                   <CheckIcon className="h-3 w-3" />
                 </span>
                 {feature}
@@ -140,7 +140,7 @@ export function OfferPopup({ offer }: OfferPopupProps) {
             <Link
               href="/#offers"
               onClick={dismiss}
-              className="text-center text-xs text-ink-500 underline underline-offset-2 hover:text-brand-300"
+              className="text-center text-xs text-ink-500 underline underline-offset-2 hover:text-brand-800"
             >
               Compare every platform
             </Link>

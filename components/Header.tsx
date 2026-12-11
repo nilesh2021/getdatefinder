@@ -65,7 +65,7 @@ export function Header({ featured = null, surface = "default" }: HeaderProps) {
 
   const menuBtnClass = isBright
     ? "inline-flex h-11 w-11 items-center justify-center rounded-full text-stone-700 transition-colors hover:bg-brand-500/10 lg:hidden"
-    : "inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-700 transition-colors hover:bg-white/5 lg:hidden";
+    : "inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-700 transition-colors hover:bg-brand-500/10 lg:hidden";
 
   const mobileMenuClass = isBright
     ? "border-t border-brand-500/15 bg-white/95 backdrop-blur-xl lg:hidden"
@@ -73,7 +73,7 @@ export function Header({ featured = null, surface = "default" }: HeaderProps) {
 
   const mobileLinkClass = isBright
     ? "block rounded-xl px-4 py-3 text-base font-medium tracking-wide text-stone-800 transition-colors hover:bg-brand-500/10"
-    : "block rounded-xl px-4 py-3 text-base font-medium tracking-wide text-ink-800 transition-colors hover:bg-white/5";
+    : "block rounded-xl px-4 py-3 text-base font-medium tracking-wide text-ink-800 transition-colors hover:bg-brand-500/10";
 
   return (
     <header

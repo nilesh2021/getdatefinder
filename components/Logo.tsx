@@ -13,8 +13,8 @@ export function Logo({ className = "", onClick, tone = "light" }: LogoProps) {
   const text = tone === "dark" ? "text-cream-900" : "text-ink-900";
   const mark =
     tone === "dark"
-      ? "border-brand-600/40 bg-brand-500 text-ink-950"
-      : "border-brand-300/40 bg-brand-500/15 text-brand-300";
+      ? "border-brand-700/30 bg-brand-600 text-white"
+      : "border-brand-300/40 bg-brand-500/15 text-brand-700";
 
   return (
     <Link
@@ -30,7 +30,7 @@ export function Logo({ className = "", onClick, tone = "light" }: LogoProps) {
       </span>
       <span className="leading-none">
         {siteConfig.shortName}
-        <span className="italic text-brand-400"> Offers</span>
+        <span className="italic text-brand-600"> Offers</span>
       </span>
     </Link>
   );

@@ -102,7 +102,7 @@ export function Features({ promoCta = null }: FeaturesProps) {
                   }`}
                 >
                   <span
-                    className={`flex h-10 w-10 items-center justify-center rounded-full border border-brand-400/40 text-brand-300 ${
+                    className={`flex h-10 w-10 items-center justify-center rounded-full border border-brand-400/40 text-brand-700 ${
                       slot.image ? "bg-ink-950/55 backdrop-blur-md" : "bg-brand-500/10"
                     }`}
                   >
@@ -124,7 +124,7 @@ export function Features({ promoCta = null }: FeaturesProps) {
 
         {promoCta ? (
           <div className="mt-12 rounded-[1.35rem] border border-brand-400/25 bg-ad-panel px-6 py-10 text-center sm:px-10 sm:py-12">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-brand-400">
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-brand-700">
               Ready to try?
             </p>
             <p className="mx-auto mt-3 max-w-lg font-display text-2xl font-medium text-ink-900 sm:text-3xl">

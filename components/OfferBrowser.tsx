@@ -40,8 +40,8 @@ export function OfferBrowser({
               onClick={() => setFilter(item)}
               className={`rounded-full px-4 py-1.5 text-[0.78rem] font-medium tracking-[0.14em] uppercase transition-all duration-300 ${
                 selected
-                  ? "btn-clay text-ink-950"
-                  : "border border-brand-400/20 bg-white/[0.03] text-ink-600 hover:border-brand-400/45 hover:text-ink-900"
+                  ? "btn-clay"
+                  : "border border-brand-400/30 bg-white text-ink-600 hover:border-brand-500/50 hover:text-ink-900"
               }`}
             >
               {item}

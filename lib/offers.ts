@@ -37,18 +37,61 @@ export type Offer = {
   listed?: boolean;
 };
 
+/** The general offers are promoted mostly to adults in these markets. */
+const GENERAL_REGIONS = ["USA", "Germany", "Australia"];
+
 export const offers: Offer[] = [
   {
     id: "realsexclub",
     name: "RealSexClub",
-    url: "https://t.aslr1.com/358917/7964?aff_sub5=SF_006OG000004lmDN",
+    url: "https://t.datsk5.com/358917/7964?aff_sub5=SF_006OG000004lmDN",
     description:
       "A casual adult dating platform for adults who want a direct, no-nonsense way to meet people online.",
     features: ["Casual dating focus", "Quick sign-up on the platform", "Mobile friendly"],
     category: "Casual dating",
     tags: ["Adult"],
+    regions: GENERAL_REGIONS,
     image: "/images/real-couple.jpg",
     imageAlt: "Two people forming a heart shape with their hands at sunset",
+  },
+  {
+    id: "fuckfinder",
+    name: "FuckFinder",
+    url: "https://t.datsk5.com/358917/7346?aff_sub5=SF_006OG000004lmDN",
+    description:
+      "A straightforward adult dating platform for adults seeking casual, short-term connections.",
+    features: ["Casual connections", "Fast browsing", "Discreet experience"],
+    category: "Casual dating",
+    tags: ["Adult"],
+    regions: GENERAL_REGIONS,
+    image: "/images/real-men.jpg",
+    imageAlt: "A smiling woman in a denim jacket standing against a blue wall",
+  },
+  {
+    id: "singleflirt",
+    name: "Singleflirt",
+    url: "https://t.datsk5.com/358917/5528?aff_sub5=SF_006OG000004lmDN",
+    description:
+      "A flirt-focused dating platform for singles who want easy, playful conversations and local matches.",
+    features: ["Flirt focused chat", "Browse local singles", "Quick sign-up on the platform"],
+    category: "Flirt and chat",
+    tags: ["Adult"],
+    regions: GENERAL_REGIONS,
+    image: "/images/real-portrait.jpg",
+    imageAlt: "Portrait of a woman against a pink background",
+  },
+  {
+    id: "manfinder",
+    name: "Manfinder",
+    url: "https://t.datsk5.com/358917/6488?aff_sub5=SF_006OG000004lmDN",
+    description:
+      "A gay dating website for men who want to meet other men for dates, chats and connections.",
+    features: ["Men seeking men", "Location based browsing", "Direct messaging"],
+    category: "Gay dating",
+    tags: ["Gay"],
+    regions: GENERAL_REGIONS,
+    image: "/images/real-man.jpg",
+    imageAlt: "Portrait of a man in a grey sweater",
   },
   {
     id: "pridepair",
@@ -59,6 +102,7 @@ export const offers: Offer[] = [
     features: ["LGBTQ+ inclusive", "Community oriented", "Profile based discovery"],
     category: "Gay dating",
     tags: ["Gay"],
+    listed: false,
     image: "/images/real-portrait.jpg",
     imageAlt: "Portrait of a woman against a pink background",
   },
@@ -71,6 +115,7 @@ export const offers: Offer[] = [
     features: ["Flirt focused messaging", "Relaxed atmosphere", "Browse nearby members"],
     category: "Flirt and chat",
     tags: ["Adult"],
+    listed: false,
     image: "/images/real-mature.jpg",
     imageAlt: "Portrait of a woman outdoors at sunset",
   },
@@ -86,18 +131,6 @@ export const offers: Offer[] = [
     listed: false,
     image: "/images/real-mature.jpg",
     imageAlt: "Portrait of a woman outdoors at sunset",
-  },
-  {
-    id: "manfinder",
-    name: "Manfinder",
-    url: "https://t.aslr1.com/358917/6488?aff_sub5=SF_006OG000004lmDN",
-    description:
-      "A gay dating website for men who want to meet other men for dates, chats and connections.",
-    features: ["Men seeking men", "Location based browsing", "Direct messaging"],
-    category: "Gay dating",
-    tags: ["Gay"],
-    image: "/images/real-man.jpg",
-    imageAlt: "Portrait of a man in a grey sweater",
   },
   {
     id: "litlatinz",
@@ -134,20 +167,9 @@ export const offers: Offer[] = [
     features: ["Modern design", "Conversation first", "Inclusive community"],
     category: "Gay dating",
     tags: ["Gay"],
+    listed: false,
     image: "/images/real-man-2.jpg",
     imageAlt: "Portrait of a man looking at the camera",
-  },
-  {
-    id: "fuckfinder",
-    name: "FuckFinder",
-    url: "https://t.aslr1.com/358917/7346?aff_sub5=SF_006OG000004lmDN",
-    description:
-      "A straightforward adult dating platform for adults seeking casual, short-term connections.",
-    features: ["Casual connections", "Fast browsing", "Discreet experience"],
-    category: "Casual dating",
-    tags: ["Adult"],
-    image: "/images/real-men.jpg",
-    imageAlt: "A smiling woman in a denim jacket standing against a blue wall",
   },
   {
     id: "fetishpartner",
@@ -171,6 +193,7 @@ export const offers: Offer[] = [
     features: ["Casual dating focus", "Bold, direct style", "Chat and browse"],
     category: "Casual dating",
     tags: ["Adult"],
+    listed: false,
     image: "/images/real-men.jpg",
     imageAlt: "A smiling woman in a denim jacket standing against a blue wall",
   },
@@ -196,6 +219,7 @@ export const offers: Offer[] = [
     features: ["Trans inclusive", "Respectful community", "Profile based discovery"],
     category: "Trans dating",
     tags: ["Trans"],
+    listed: false,
     image: "/images/real-portrait.jpg",
     imageAlt: "Portrait of a woman against a pink background",
   },
@@ -208,6 +232,7 @@ export const offers: Offer[] = [
     features: ["Free to join", "Live creators", "Private shows"],
     category: "Live cams",
     tags: ["CAM"],
+    listed: false,
     image: "/images/real-mature.jpg",
     imageAlt: "Portrait of a woman outdoors at sunset",
   },

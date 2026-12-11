@@ -42,7 +42,7 @@ const adTitle = (
 
 const defaultIntro =
 
-  "Every card below links to an external dating platform. Read the summary, compare the key features and visit the dating website that suits you.";
+  "Every card below links to an external dating platform, most popular with adults in the USA, Germany and Australia. Read the summary, compare the key features and visit the dating website that suits you.";
 
 
 
@@ -186,10 +186,10 @@ export function OffersSection({
 
                   className={`font-semibold underline underline-offset-2 ${
                     tone === "usa-dark"
-                      ? "text-brand-300 hover:text-brand-200"
+                      ? "text-brand-700 hover:text-brand-800"
                       : isBright
                         ? "text-[#e65100] hover:text-[#bf360c]"
-                        : "text-brand-300 hover:text-brand-200"
+                        : "text-brand-700 hover:text-brand-800"
                   }`}
 
                 >

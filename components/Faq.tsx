@@ -13,7 +13,7 @@ type FaqProps = {
 function FaqPromoCard({ promo }: { promo: PromoCta }) {
   return (
     <div className="rounded-[1.35rem] border border-brand-400/30 bg-ad-panel p-6 shadow-card sm:p-8">
-      <p className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-brand-400">
+      <p className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-brand-700">
         Don&apos;t wait
       </p>
       <h3 className="mt-3 font-display text-2xl font-medium text-ink-900">
@@ -32,7 +32,7 @@ function FaqPromoCard({ promo }: { promo: PromoCta }) {
         <ExternalLinkIcon className="h-4 w-4" />
       </a>
       <p className="mt-4 text-center text-xs text-ink-500 sm:text-left">
-        <Link href="/#offers" className="underline underline-offset-2 hover:text-brand-300">
+        <Link href="/#offers" className="underline underline-offset-2 hover:text-brand-800">
           Compare all offers
         </Link>
       </p>
@@ -78,11 +78,11 @@ export function Faq({ promoCta = null }: FaqProps) {
                   className="group"
                   open={index === 0}
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-ink-900 transition-colors hover:text-brand-300 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-ink-900 transition-colors hover:text-brand-800 [&::-webkit-details-marker]:hidden">
                     <h3 className="font-display text-lg font-medium tracking-tight">
                       {faq.question}
                     </h3>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-400/25 text-ink-500 transition-[transform,color,border-color] duration-300 group-open:rotate-180 group-open:border-brand-400/50 group-open:text-brand-400">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-400/25 text-ink-500 transition-[transform,color,border-color] duration-300 group-open:rotate-180 group-open:border-brand-400/50 group-open:text-brand-700">
                       <ChevronDownIcon className="h-4 w-4" />
                     </span>
                   </summary>

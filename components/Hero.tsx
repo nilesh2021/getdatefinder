@@ -24,7 +24,7 @@ export function Hero({ featured }: HeroProps) {
       <Container>
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div className="relative z-10 max-w-xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand-400/35 bg-brand-500/10 px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-brand-300">
+            <p className="inline-flex items-center gap-2 rounded-full border border-brand-400/35 bg-brand-500/10 px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-brand-700">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-400" />
               Featured offer · 18+ only
             </p>
@@ -59,7 +59,7 @@ export function Hero({ featured }: HeroProps) {
             )}
 
             <p className="mt-6 flex items-center gap-2.5 text-sm text-ink-500">
-              <ShieldIcon className="h-4 w-4 shrink-0 text-brand-400" />
+              <ShieldIcon className="h-4 w-4 shrink-0 text-brand-700" />
               External dating sites open in a new tab. You must be 18 or older.
             </p>
           </div>
@@ -84,7 +84,7 @@ export function Hero({ featured }: HeroProps) {
               />
               {featured ? (
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-brand-300">
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-brand-700">
                     Today&apos;s pick
                   </p>
                   <p className="mt-2 font-display text-2xl font-medium text-ink-900 sm:text-3xl">

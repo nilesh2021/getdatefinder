@@ -25,7 +25,7 @@ export function FinalCta({ featured = null }: FinalCtaProps) {
             className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-brand-300/50 to-transparent"
           />
 
-          <p className="relative inline-flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.32em] text-brand-400">
+          <p className="relative inline-flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.32em] text-brand-700">
             <span aria-hidden="true" className="h-px w-8 bg-brand-400/50" />
             Last chance to browse
             <span aria-hidden="true" className="h-px w-8 bg-brand-400/50" />

@@ -36,7 +36,7 @@ export function PromoCtaPair({
       </a>
       <Link
         href="/#offers"
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-400/35 bg-white/[0.04] px-7 py-3.5 text-base font-semibold text-ink-800 backdrop-blur-sm transition-colors hover:border-brand-400/60 hover:bg-white/[0.08] hover:text-ink-900 sm:py-4"
+        className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-500/35 bg-white px-7 py-3.5 text-base font-semibold text-brand-700 shadow-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 sm:py-4"
       >
         See all offers
         <ArrowRightIcon className="h-4 w-4" />

@@ -18,8 +18,8 @@ export default function Image() {
           justifyContent: "space-between",
           padding: 72,
           background:
-            "radial-gradient(ellipse 70% 60% at 20% 15%, rgba(217,130,95,0.28), transparent 70%), radial-gradient(ellipse 60% 60% at 90% 100%, rgba(185,88,59,0.22), transparent 70%), #171210",
-          color: "#f3ece4",
+            "radial-gradient(ellipse 70% 60% at 20% 15%, rgba(255,168,144,0.45), transparent 70%), radial-gradient(ellipse 60% 60% at 90% 100%, rgba(255,190,215,0.5), transparent 70%), #fffaf6",
+          color: "#2b1a14",
           fontFamily: "Georgia, 'Times New Roman', serif",
         }}
       >
@@ -29,8 +29,8 @@ export default function Image() {
               width: 64,
               height: 64,
               borderRadius: 20,
-              background: "#d9825f",
-              color: "#171210",
+              background: "#dc4d28",
+              color: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -51,7 +51,7 @@ export default function Image() {
               fontSize: 22,
               letterSpacing: 6,
               textTransform: "uppercase",
-              color: "#e08a63",
+              color: "#bb3c1b",
               fontFamily: "sans-serif",
             }}
           >
@@ -69,13 +69,13 @@ export default function Image() {
             }}
           >
             <span>Discover online dating platforms&nbsp;</span>
-            <span style={{ fontStyle: "italic", color: "#e08a63" }}>worth your time</span>
+            <span style={{ fontStyle: "italic", color: "#dc4d28" }}>worth your time</span>
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 28,
-              color: "#cdbfb4",
+              color: "#5a443c",
               maxWidth: 900,
               fontFamily: "sans-serif",
             }}
@@ -88,7 +88,7 @@ export default function Image() {
           style={{
             display: "flex",
             fontSize: 22,
-            color: "#8f8178",
+            color: "#7d655b",
             fontFamily: "sans-serif",
           }}
         >

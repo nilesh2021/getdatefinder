@@ -21,7 +21,7 @@ export function SectionHeading({
   const isUsaDark = tone === "usa-dark";
   const titleColor = isUsaDark ? "text-ink-900" : isBright ? "text-stone-900" : "text-ink-900";
   const bodyColor = isUsaDark ? "text-ink-600" : isBright ? "text-stone-600" : "text-ink-600";
-  const eyebrowColor = isUsaDark ? "text-brand-400" : isBright ? "text-brand-600" : "text-brand-400";
+  const eyebrowColor = isUsaDark ? "text-brand-700" : isBright ? "text-brand-600" : "text-brand-700";
   const ruleColor = isUsaDark ? "bg-brand-400/50" : isBright ? "bg-brand-500/40" : "bg-brand-400/50";
   const alignment = align === "center" ? "mx-auto text-center" : "text-left";
   const rule = align === "center" ? "mx-auto" : "";

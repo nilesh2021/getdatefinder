@@ -60,15 +60,15 @@ export function OfferCard({
         />
         <div aria-hidden="true" className={imageOverlay} />
         {featured && isAd ? (
-          <span className="absolute top-3.5 left-3.5 rounded-full border border-white/60 bg-brand-500 px-3 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-ink-950 uppercase shadow-sm">
+          <span className="absolute top-3.5 left-3.5 rounded-full border border-white/60 bg-brand-600 px-3 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-white uppercase shadow-sm">
             Top pick
           </span>
         ) : (
           <span
             className={`absolute top-3.5 left-3.5 rounded-full px-3 py-1 text-[0.65rem] font-medium tracking-[0.16em] uppercase backdrop-blur-md ${
               isUsa
-                ? "border border-white/15 bg-ink-950/55 text-ink-900"
-                : "border border-white/15 bg-ink-950/55 text-ink-900"
+                ? "border border-brand-500/20 bg-white/80 text-ink-800"
+                : "border border-brand-500/20 bg-white/80 text-ink-800"
             }`}
           >
             {offer.category}
@@ -97,7 +97,7 @@ export function OfferCard({
               <li key={feature} className={`flex items-start gap-2.5 text-sm ${featureText}`}>
                 <span
                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                    isUsaDark ? "border-brand-400/30 text-brand-300" : isUsa ? "border-brand-500/35 text-brand-600" : "border-brand-400/30 text-brand-300"
+                    isUsaDark ? "border-brand-400/30 text-brand-700" : isUsa ? "border-brand-500/35 text-brand-600" : "border-brand-400/30 text-brand-700"
                   }`}
                 >
                   <CheckIcon className="h-3 w-3" />

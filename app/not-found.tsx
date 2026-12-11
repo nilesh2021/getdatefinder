@@ -16,7 +16,7 @@ export default function NotFound() {
       <main id="main" className="flex flex-1 items-center py-24">
         <Container>
           <div className="mx-auto max-w-xl text-center">
-            <p className="inline-flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-brand-400">
+            <p className="inline-flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-brand-700">
               <span aria-hidden="true" className="h-px w-8 bg-brand-400/50" />
               404
               <span aria-hidden="true" className="h-px w-8 bg-brand-400/50" />
