@@ -12,10 +12,12 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ExploreLinks } from "@/components/ExploreLinks";
+import { Container } from "@/components/Container";
 
-const pageTitle = `${siteConfig.name} | Discover Online Dating Platforms & Offers`;
+const pageTitle = "DateFinder | GetDateFinder Adult Dating Site Comparisons";
 const pageDescription =
-  "Explore curated adult dating offers by country. Compare platforms for the USA, Germany, UK and Canada, then visit the dating websites that fit you.";
+  "DateFinder (GetDateFinder) compares adult dating sites for the USA, UK, Germany and Canada. Browse shortlists, then visit the platform that fits you. 18+ only.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -40,6 +42,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
+    alternateName: ["DateFinder", "GetDateFinder"],
     url: siteConfig.url,
     description: siteConfig.description,
   },
@@ -81,6 +84,11 @@ export default function Home() {
         <HowItWorks />
         <Faq />
         <FinalCta />
+        <section className="border-t border-brand-400/15 py-10">
+          <Container>
+            <ExploreLinks />
+          </Container>
+        </section>
       </main>
       <SiteFooter />
     </>

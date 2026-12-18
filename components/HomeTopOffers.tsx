@@ -78,6 +78,9 @@ export function HomeTopOffers() {
                   <div className="mt-auto pt-5">
                     <a
                       href={goHref(offer.id, "home", "home_card")}
+                      data-offer={offer.id}
+                      data-country="home"
+                      data-placement="home_card"
                       target="_blank"
                       rel="noopener noreferrer nofollow sponsored"
                       className="btn-clay-lg inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-base font-bold hover:btn-clay-hover"

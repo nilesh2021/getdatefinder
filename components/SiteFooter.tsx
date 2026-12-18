@@ -27,6 +27,11 @@ export function SiteFooter() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/personalized-virtual-relationship" className="hover:text-ink-900">
+              Personalized virtual relationship
+            </Link>
+          </li>
           {footerLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="hover:text-ink-900">

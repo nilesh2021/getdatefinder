@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { ArrowRightIcon, ShieldIcon } from "@/components/Icons";
+import { countryChooser } from "@/lib/countries";
 
 export function Hero() {
   return (
@@ -17,20 +18,20 @@ export function Hero() {
           <div className="relative z-10 max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-brand-400/35 bg-brand-500/10 px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-brand-700">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-              Adult dating offers · 18+ only
+              DateFinder adult dating · 18+ only
             </p>
 
             <h1
               id="hero-heading"
               className="mt-6 font-display text-[2.65rem] font-medium leading-[0.95] text-ink-900 sm:text-5xl lg:text-[3.75rem]"
             >
-              Find dating platforms by{" "}
+              DateFinder compares adult dating sites by{" "}
               <span className="text-accent-italic">country</span>
             </h1>
 
             <p className="mt-5 max-w-md text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">
-              Pick your country for a focused shortlist, or browse the top adult dating offers
-              below. One click opens the external platform — no signup on this site.
+              GetDateFinder helps adults compare dating platforms without creating an account here.
+              Open a country shortlist or a companion page, then visit the external site that fits.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -48,6 +49,26 @@ export function Hero() {
                 See top offers
               </Link>
             </div>
+
+            <p className="mt-5 text-sm leading-6 text-ink-600">
+              Jump to{" "}
+              {countryChooser.map((item, index) => (
+                <span key={item.slug}>
+                  <Link href={item.href} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
+                    {item.label}
+                  </Link>
+                  {index < countryChooser.length - 1 ? ", " : ""}
+                </span>
+              ))}
+              {" or "}
+              <Link
+                href="/personalized-virtual-relationship"
+                className="font-semibold text-brand-700 underline-offset-2 hover:underline"
+              >
+                personalized virtual relationship
+              </Link>
+              .
+            </p>
 
             <p className="mt-6 flex items-center gap-2.5 text-sm text-ink-500">
               <ShieldIcon className="h-4 w-4 shrink-0 text-brand-700" />

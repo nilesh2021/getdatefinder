@@ -31,4 +31,10 @@ export type CountryPageData = {
   faqs: CountryFaq[];
   metaTitle: string;
   metaDescription: string;
+  offersHeading?: string;
+  offersIntro?: string;
+  compareHeading?: string;
+  compareIntro?: string;
+  faqHeading?: string;
+  bottomCtaHeading?: string;
 };

@@ -12,7 +12,7 @@ export const siteConfig = {
   shortName: "DateFinder",
   tagline: "Discover dating platforms worth exploring",
   description:
-    "Browse a curated selection of online dating platforms and adult dating offers. Compare options, check availability and visit the dating websites that fit you.",
+    "DateFinder (GetDateFinder) compares adult dating sites and platforms by country. Browse shortlists for the USA, UK, Germany and Canada, then visit the sites that fit you.",
   url: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL ?? "https://getdatefinder.com"),
   contactEmail: "hello@example.com",
 };

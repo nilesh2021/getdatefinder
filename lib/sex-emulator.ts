@@ -1,12 +1,13 @@
 /**
- * Copy for the global /sex-emulator landing page.
+ * Shared Sex Emulator offer config for remaining keyword landing pages.
  *
  * Keep every string location-neutral: this single page serves all countries,
  * so no country, city or currency references belong here.
  */
 export const sexEmulatorOfferId = "sexemulator";
 
-export const sexEmulatorPath = "/sex-emulator";
+/** Hub page removed; remaining keyword landings are the public entry points. */
+export const sexEmulatorPath = "/personalized-virtual-relationship";
 
 /** Hero artwork layered behind the overlay. Set to null for the plain grid background. */
 export const heroImage: string | null = "/images/sex-emulator-hero.jpg";

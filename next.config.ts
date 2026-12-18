@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/sex-emulator",
+        destination: "/personalized-virtual-relationship",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

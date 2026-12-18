@@ -19,5 +19,5 @@ export const countryChooser = [
   { slug: "usa", label: "USA", href: "/usa", blurb: "Casual adult dating shortlist" },
   { slug: "germany", label: "Germany", href: "/germany", blurb: "Discreet + casual options" },
   { slug: "uk", label: "UK", href: "/uk", blurb: "UK-focused adult offers" },
-  { slug: "canada", label: "Canada", href: "/canada", blurb: "Canada-focused adult offers" },
+  { slug: "canada", label: "Canada", href: "/canada", blurb: "Private local shortlist for Canadian adults" },
 ] as const;

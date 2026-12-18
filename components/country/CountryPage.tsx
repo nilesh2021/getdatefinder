@@ -9,6 +9,7 @@ import { Container } from "@/components/Container";
 import { Header } from "@/components/Header";
 import { OfferLogo } from "@/components/OfferLogo";
 import { CheckIcon, ExternalLinkIcon, ShieldIcon } from "@/components/Icons";
+import { ExploreLinks } from "@/components/ExploreLinks";
 
 type CountryPageProps = {
   data: CountryPageData;
@@ -30,6 +31,9 @@ function OfferCta({
   return (
     <a
       href={goHref(slug, country, placement)}
+      data-offer={slug}
+      data-country={country}
+      data-placement={placement}
       target="_blank"
       rel="noopener noreferrer nofollow sponsored"
       className={
@@ -133,11 +137,11 @@ export function CountryPage({ data }: CountryPageProps) {
               id="country-offers-heading"
               className="font-display text-3xl font-medium text-ink-900 sm:text-4xl"
             >
-              Offers for {data.name}
+              {data.offersHeading ?? `Offers for ${data.name}`}
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
-              Each card summarises what the platform is best for. Buttons open the live site through
-              a tracked affiliate link.
+              {data.offersIntro ??
+                "Each card summarises what the platform is best for. Buttons open the live site through a tracked affiliate link."}
             </p>
 
             <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
@@ -199,10 +203,11 @@ export function CountryPage({ data }: CountryPageProps) {
               id="country-compare-heading"
               className="font-display text-3xl font-medium text-ink-900 sm:text-4xl"
             >
-              Quick comparison
+              {data.compareHeading ?? "Quick comparison"}
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
-              Scan focus, pace and vibe, then open the platform from the row button.
+              {data.compareIntro ??
+                "Scan focus, pace and vibe, then open the platform from the row button."}
             </p>
 
             {/* Mobile: stacked comparison cards */}
@@ -229,6 +234,9 @@ export function CountryPage({ data }: CountryPageProps) {
                   </dl>
                   <a
                     href={goHref(offer.id, country, "table")}
+                    data-offer={offer.id}
+                    data-country={country}
+                    data-placement="table"
                     target="_blank"
                     rel="noopener noreferrer nofollow sponsored"
                     className="btn-clay mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold hover:btn-clay-hover"
@@ -263,6 +271,9 @@ export function CountryPage({ data }: CountryPageProps) {
                       <td className="py-4">
                         <a
                           href={goHref(offer.id, country, "table")}
+                          data-offer={offer.id}
+                          data-country={country}
+                          data-placement="table"
                           target="_blank"
                           rel="noopener noreferrer nofollow sponsored"
                           className="btn-clay inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold whitespace-nowrap hover:btn-clay-hover"
@@ -287,7 +298,7 @@ export function CountryPage({ data }: CountryPageProps) {
               id="country-faq-heading"
               className="font-display text-3xl font-medium text-ink-900 sm:text-4xl"
             >
-              Questions about {data.name} offers
+              {data.faqHeading ?? `Questions about ${data.name} offers`}
             </h2>
             <dl className="mx-auto mt-8 max-w-3xl space-y-4">
               {data.faqs.map((faq) => (
@@ -312,7 +323,7 @@ export function CountryPage({ data }: CountryPageProps) {
                   id="country-bottom-cta"
                   className="font-display text-3xl font-medium text-ink-900 sm:text-4xl"
                 >
-                  Ready to try {featuredOffer.name}?
+                  {data.bottomCtaHeading ?? `Ready to try ${featuredOffer.name}?`}
                 </h2>
                 <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-ink-600">
                   Open the featured offer for {data.name}, or jump back to any card above to compare
@@ -346,6 +357,9 @@ export function CountryPage({ data }: CountryPageProps) {
               </div>
               <a
                 href={goHref("manfinder", country, "niche")}
+                data-offer="manfinder"
+                data-country={country}
+                data-placement="niche"
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-500/35 bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50"
@@ -355,6 +369,15 @@ export function CountryPage({ data }: CountryPageProps) {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
+          </Container>
+        </section>
+
+        <section aria-labelledby="country-related-heading" className="border-t border-brand-400/15 py-10">
+          <Container>
+            <h2 id="country-related-heading" className="font-display text-xl font-medium text-ink-900">
+              More DateFinder pages
+            </h2>
+            <ExploreLinks currentSlug={country} className="mt-3" />
           </Container>
         </section>
       </main>
@@ -381,6 +404,11 @@ export function CountryPage({ data }: CountryPageProps) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/personalized-virtual-relationship" className="hover:text-ink-900">
+                Personalized virtual relationship
+              </Link>
+            </li>
             {footerLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-ink-900">

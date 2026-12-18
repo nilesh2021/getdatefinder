@@ -3,77 +3,85 @@ import type { CountryPageData } from "@/lib/countries/types";
 export const canada: CountryPageData = {
   slug: "canada",
   name: "Canada",
-  headline: "Adult dating offers for Canada",
+  headline: "Canadian adult dating sites, compared for local browsing",
   intro:
-    "A concise shortlist of adult dating platforms for adults in Canada. Compare the focus of each offer, then jump to the live site when you are ready.",
+    "DateFinder's Canada page is written for adults who want a quieter, more private way to compare dating platforms from Toronto, Vancouver, Montreal, Calgary and smaller cities. The three sites below are grouped by how people usually start: a no-fuss casual browse, a candid adult dating layout, or flirty chat first. Open a platform when you are ready — accounts and conversations happen on the destination site, not here.",
   offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
+  offersHeading: "Three platforms Canadians can weigh side by side",
+  offersIntro:
+    "Each card is localised for Canadian browsing habits: mobile-first visits, a preference for discretion, and a mix of English-first and bilingual cities. Use the best-for line before you click through.",
+  compareHeading: "Canada comparison at a glance",
+  compareIntro:
+    "Scan how each site feels to use, then open the row that matches whether you want speed, candour or conversation.",
+  faqHeading: "Canada dating questions",
+  bottomCtaHeading: "Ready to open the featured Canada pick?",
   offers: [
     {
       slug: "fuckfinder",
-      bestFor: "Adults who want casual meetups without a long setup",
+      bestFor: "Canadian adults who want a discreet casual browse after work",
       features: [
-        "Casual browsing aimed at short-term connections",
-        "Discreet path onto the live platform",
-        "Works on mobile and desktop browsers",
+        "Short path from landing to profiles, useful on a phone commute",
+        "Casual tone that skips long personality quizzes",
+        "Works in a private browser window with nothing stored on DateFinder",
       ],
       comparison: {
-        focus: "Casual connections",
-        pace: "Fast browse",
-        vibe: "Direct",
+        focus: "After-hours casual",
+        pace: "Quick on mobile",
+        vibe: "Low fuss",
       },
     },
     {
       slug: "realsexclub",
-      bestFor: "Adults looking for a candid casual dating site",
+      bestFor: "Adults in Canada who prefer a frank adult dating layout",
       features: [
-        "Adult dating layout that is easy to scan",
-        "Quick sign-up handled on the platform",
-        "Useful when you want a broader casual option",
+        "Candid adult dating structure that is easy to scan",
+        "Sign-up handled on the platform, not on DateFinder",
+        "A broader option when niche sites feel too narrow",
       ],
       comparison: {
-        focus: "Adult dating",
-        pace: "Steady",
-        vibe: "Candid",
+        focus: "Frank adult dating",
+        pace: "Unhurried scan",
+        vibe: "Open",
       },
     },
     {
       slug: "singleflirt",
-      bestFor: "Singles who enjoy flirty messages before meeting",
+      bestFor: "Singles who would rather flirt in chat before meeting",
       features: [
-        "Chat-focused experience for playful talks",
-        "Browse local singles on the external site",
-        "Light onboarding once you click through",
+        "Conversation-first flow for people who dislike cold opens",
+        "Browse nearby singles from Canadian cities on the platform",
+        "Light onboarding once you leave this comparison page",
       ],
       comparison: {
-        focus: "Flirt and chat",
-        pace: "Conversation first",
-        vibe: "Playful",
+        focus: "Flirt then meet",
+        pace: "Chat led",
+        vibe: "Warm",
       },
     },
   ],
   faqs: [
     {
-      question: "Do these platforms work in Canada?",
+      question: "Is this Canada page only for people living in Canada?",
       answer:
-        "This page is written for adults in Canada. Individual platforms may still limit access by region, so check the destination site after you open an offer.",
+        "It is written for adults browsing from Canada, including major cities and smaller towns. A platform can still refuse access after you leave DateFinder, so treat the destination site as the final check.",
     },
     {
-      question: "What is the difference between the three offers?",
+      question: "Will these dating sites work if I browse in French?",
       answer:
-        "FuckFinder leans casual and direct, RealSexClub is a candid adult dating layout, and Singleflirt emphasises flirty chat before anything else.",
+        "Some platforms detect language and region after you arrive. DateFinder itself is in English. If you prefer French, check the destination site's language options once it opens.",
     },
     {
-      question: "Are the links affiliate links?",
+      question: "How should someone in Canada choose among the three?",
       answer:
-        "Yes. If you click an offer and later register or purchase on the external platform, we may earn a commission at no extra cost to you. See our affiliate disclosure for details.",
+        "Pick FuckFinder if you want a discreet casual browse, RealSexClub if you want a frank adult dating layout, and Singleflirt if you would rather start with flirty chat.",
     },
     {
-      question: "Who is this page for?",
+      question: "Does DateFinder store my Canadian profile or messages?",
       answer:
-        "Adults only. You must be 18 or older to browse DateFinder Offers and to visit any linked dating website.",
+        "No. DateFinder is a comparison site. Profiles, chats and payments stay on the third-party dating platforms. You must be 18 or older to use this site or any linked offer.",
     },
   ],
-  metaTitle: "Canada Adult Dating Offers | DateFinder Offers",
+  metaTitle: "Canada Adult Dating Sites | DateFinder",
   metaDescription:
-    "Compare adult dating platforms for Canada. See FuckFinder, RealSexClub and Singleflirt side by side, then open the site that fits you. 18+ only.",
+    "Compare adult dating platforms for Canada with DateFinder. See FuckFinder, RealSexClub and Singleflirt written for Canadian browsing, then visit the site that fits. 18+ only.",
 };

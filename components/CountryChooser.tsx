@@ -21,8 +21,8 @@ export function CountryChooser() {
           Where are you browsing from?
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
-          Open a country page for a shortlist of dating offers tailored to that market, with
-          tracked links so we know which region you came from.
+          DateFinder lists crawlable country pages for the USA, UK, Germany and Canada. Each
+          shortlist is written for that market so you can compare adult dating sites before you click.
         </p>
 
         <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -7,7 +7,8 @@ import { Container } from "@/components/Container";
 import { ChevronDownIcon, HeartIcon, ShieldIcon } from "@/components/Icons";
 import { getOfferById } from "@/lib/offers";
 import { affiliateDisclosureShort, footerLinks, siteConfig } from "@/lib/site";
-import { sexEmulatorPath } from "@/lib/sex-emulator";
+import { ExploreLinks } from "@/components/ExploreLinks";
+import { countryChooser } from "@/lib/countries";
 import {
   buildKeywordLandingJsonLd,
   keywordHeroImage,
@@ -41,7 +42,7 @@ type SexEmulatorKeywordLandingProps = {
 
 export function SexEmulatorKeywordLanding({ landing }: SexEmulatorKeywordLandingProps) {
   const offer = getOfferById(sexEmulatorOfferId);
-  const ctaHref = `/go/${sexEmulatorOfferId}`;
+  const ctaHref = `/go/${sexEmulatorOfferId}?country=home&placement=hero`;
   const jsonLd = buildKeywordLandingJsonLd(landing);
 
   const relatedLandings = sexEmulatorKeywordLandings.filter((item) => item.path !== landing.path);
@@ -59,6 +60,9 @@ export function SexEmulatorKeywordLanding({ landing }: SexEmulatorKeywordLanding
         />
         <a
           href={ctaHref}
+          data-offer={sexEmulatorOfferId}
+          data-country="home"
+          data-placement="hero"
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           className="relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e60a5c] to-[#c4005f] px-10 py-3.5 text-base font-black uppercase tracking-wide text-white shadow-[0_18px_50px_-10px_rgb(255_31_109_/_0.8)] ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:from-[#cf0054] hover:to-[#b00052] active:translate-y-0 sm:px-12 sm:py-4 sm:text-lg"
@@ -175,17 +179,20 @@ export function SexEmulatorKeywordLanding({ landing }: SexEmulatorKeywordLanding
       <footer className="border-t border-[#ff1f6d]/20 py-8">
         <Container>
           <p className="max-w-3xl text-xs leading-5 text-[#8a6577]">{affiliateDisclosureShort}</p>
+          <ExploreLinks tone="pink" className="mt-4" />
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#8a6577]">
             <li>
               <Link href="/" className="hover:text-[#d6006f]">
                 {siteConfig.name}
               </Link>
             </li>
-            <li>
-              <Link href={sexEmulatorPath} className="hover:text-[#d6006f]">
-                Sex Emulator
-              </Link>
-            </li>
+            {countryChooser.map((item) => (
+              <li key={item.slug}>
+                <Link href={item.href} className="hover:text-[#d6006f]">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             {relatedLandings.map((item) => (
               <li key={item.path}>
                 <Link href={item.path} className="hover:text-[#d6006f]">

@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { AffiliateClickTracker } from "@/components/AffiliateClickTracker";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -61,7 +62,7 @@ export const viewport: Viewport = {
   themeColor: "#fffaf6",
 };
 
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
+const gaId = "G-PWW3SRBMS2";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       ) : null}
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {children}
+        <AffiliateClickTracker />
         <ScrollToTop />
       </body>
     </html>
