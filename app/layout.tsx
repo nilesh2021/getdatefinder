@@ -56,6 +56,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    other: {
+      "msvalidate.01": "557CEBF872EEAF8421A01C88070C224C",
+    },
+  },
 };
 
 export const viewport: Viewport = {
