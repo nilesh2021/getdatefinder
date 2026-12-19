@@ -21,11 +21,12 @@ export function CountryChooser() {
           Where are you browsing from?
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
-          DateFinder lists crawlable country pages for the USA, UK, Germany and Canada. Each
-          shortlist is written for that market so you can compare adult dating sites before you click.
+          DateFinder lists crawlable country pages for the USA, UK, Canada, Australia, Germany,
+          Austria, France, Denmark, Sweden, Norway and Finland. Each shortlist is written for that
+          market so you can compare adult dating sites before you click.
         </p>
 
-        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {countryChooser.map((item) => (
             <li key={item.slug}>
               <Link

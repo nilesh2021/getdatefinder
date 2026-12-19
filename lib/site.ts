@@ -12,7 +12,7 @@ export const siteConfig = {
   shortName: "DateFinder",
   tagline: "Discover dating platforms worth exploring",
   description:
-    "DateFinder (GetDateFinder) compares adult dating sites and platforms by country. Browse shortlists for the USA, UK, Germany and Canada, then visit the sites that fit you.",
+    "DateFinder (GetDateFinder) compares adult dating sites and platforms by country. Browse shortlists for the USA, UK, Canada, Australia, Germany, Austria, France, Denmark, Sweden, Norway and Finland, then visit the sites that fit you.",
   url: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL ?? "https://getdatefinder.com"),
   contactEmail: "hello@example.com",
 };
@@ -22,8 +22,8 @@ export type NavLink = { label: string; href: string };
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Countries", href: "/#countries" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Dating Offers", href: "/#offers" },
-  { label: "AI Companions", href: "/#ai-companions" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -45,7 +45,7 @@ export const features: Feature[] = [
   {
     title: "Country shortlists",
     description:
-      "Open USA, Germany, UK or Canada pages for a focused set of offers with tracked links for that market.",
+      "Open country pages for the USA, UK, Canada, Australia, Germany, Austria, France, Denmark, Sweden, Norway or Finland for a focused set of offers with tracked links for that market.",
     icon: "globe",
   },
   {
@@ -102,7 +102,7 @@ export const faqs: Faq[] = [
   {
     question: "Are offers available in my country?",
     answer:
-      "Use the country pages for the USA, Germany, the UK and Canada to see a shortlist aimed at those markets. Availability can still vary on the destination platform after you click through.",
+      "Use the country pages for the USA, UK, Canada, Australia, Germany, Austria, France, Denmark, Sweden, Norway and Finland to see a shortlist aimed at those markets. Availability can still vary on the destination platform after you click through.",
   },
 ];
 

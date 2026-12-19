@@ -5,21 +5,35 @@ export const uk: CountryPageData = {
   name: "United Kingdom",
   headline: "Adult dating offers for the United Kingdom",
   intro:
-    "Three adult dating platforms curated for adults in the UK. Skim the cards, glance at the comparison table, then open the offer that feels right for you.",
-  offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
+    "A UK shortlist built around SOI offers that suit British browsing. NaughtyCharm is featured first, with CheekyCrush, RealSexClub and MilfFinder beside it. Skim the cards, then open the offer that feels right.",
+  offerSlugs: ["naughtycharm", "cheekycrush", "realsexclub", "milffinder"],
   offers: [
     {
-      slug: "fuckfinder",
-      bestFor: "Adults after casual connections without the fluff",
+      slug: "naughtycharm",
+      bestFor: "UK adults after flirty chat without a long setup",
       features: [
-        "Built for short-term and casual browsing",
-        "Minimal steps before you reach live profiles",
+        "Free registration with a quick email signup",
+        "Relaxed atmosphere for playful conversations",
         "Opens the external site in a new tab",
       ],
       comparison: {
-        focus: "Casual connections",
-        pace: "Fast browse",
-        vibe: "Blunt",
+        focus: "Flirt and chat",
+        pace: "Easy start",
+        vibe: "Playful",
+      },
+    },
+    {
+      slug: "cheekycrush",
+      bestFor: "People who want fun, light-hearted UK matches",
+      features: [
+        "Playful matching with a simple sign-up",
+        "Easy to start on a phone or desktop",
+        "Straight path from this page to the platform",
+      ],
+      comparison: {
+        focus: "Playful dating",
+        pace: "Quick browse",
+        vibe: "Cheeky",
       },
     },
     {
@@ -37,18 +51,32 @@ export const uk: CountryPageData = {
       },
     },
     {
-      slug: "singleflirt",
-      bestFor: "People who like to flirt in chat before meeting",
+      slug: "milffinder",
+      bestFor: "Adults looking to meet mature women in the UK",
       features: [
-        "Conversation-led matching on the platform",
-        "Browse singles and start light chats",
-        "Quick external sign-up when you are ready",
+        "Mature dating niche with preference search",
+        "Simple interface for a fast first look",
+        "18+ only registration on the platform",
       ],
       comparison: {
-        focus: "Flirt and chat",
-        pace: "Chat first",
-        vibe: "Playful",
+        focus: "Mature dating",
+        pace: "Preference first",
+        vibe: "Direct",
       },
+    },
+  ],
+  nicheOffers: [
+    {
+      slug: "transdate",
+      blurb: "Trans-inclusive dating for UK adults and the people who want to meet them.",
+    },
+    {
+      slug: "manfinder",
+      blurb: "Men seeking men for dates, chats and connections.",
+    },
+    {
+      slug: "grannyhunter",
+      blurb: "Senior-oriented dating for people meeting older singles.",
     },
   ],
   faqs: [
@@ -58,9 +86,9 @@ export const uk: CountryPageData = {
         "Yes. This page highlights platforms that suit adults browsing from the United Kingdom. Exact availability is confirmed on the destination site after you click.",
     },
     {
-      question: "How should I choose between the three?",
+      question: "How should I choose between the featured UK offers?",
       answer:
-        "Use the “best for” line and the comparison table. FuckFinder suits direct casual browsing, RealSexClub suits candid adult dating, and Singleflirt suits people who want flirty chat first.",
+        "Use the best-for line and the comparison table. NaughtyCharm suits flirty chat, CheekyCrush suits playful matches, RealSexClub suits candid adult dating, and MilfFinder suits mature dating.",
     },
     {
       question: "Do you host profiles or messages?",
@@ -75,5 +103,5 @@ export const uk: CountryPageData = {
   ],
   metaTitle: "UK Adult Dating Offers | DateFinder Offers",
   metaDescription:
-    "Compare adult dating platforms for the United Kingdom. See FuckFinder, RealSexClub and Singleflirt, then visit the site that fits you. 18+ only.",
+    "Compare adult dating platforms for the United Kingdom. See NaughtyCharm, CheekyCrush, RealSexClub and MilfFinder, then visit the site that fits you. 18+ only.",
 };

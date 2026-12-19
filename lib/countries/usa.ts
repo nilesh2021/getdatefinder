@@ -5,21 +5,35 @@ export const usa: CountryPageData = {
   name: "United States",
   headline: "Adult dating offers for the United States",
   intro:
-    "Compare a short list of adult dating platforms that work well for adults in the US. Read the summaries, check what each site is best for, then open the one that matches what you want.",
-  offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
+    "Compare SOI dating platforms that convert well for adults in the US. NaughtyCharm leads the shortlist, followed by flirt, casual and mature options. Read the cards, then open the site that fits you.",
+  offerSlugs: ["naughtycharm", "cheekycrush", "realsexclub", "milffinder", "singleflirt"],
   offers: [
     {
-      slug: "fuckfinder",
-      bestFor: "Adults who want casual, no-pressure connections",
+      slug: "naughtycharm",
+      bestFor: "US adults who want flirty chat and relaxed connections",
       features: [
-        "Direct browsing without a long questionnaire",
-        "Built for short-term and casual meetups",
+        "Free registration with a quick email signup",
+        "Playful messaging aimed at nearby members",
         "Opens on the live site in a new tab",
       ],
       comparison: {
-        focus: "Casual connections",
-        pace: "Fast browse",
-        vibe: "Straightforward",
+        focus: "Flirt and chat",
+        pace: "Easy start",
+        vibe: "Playful",
+      },
+    },
+    {
+      slug: "cheekycrush",
+      bestFor: "Singles looking for light-hearted, fun matches",
+      features: [
+        "Playful matching without a heavy questionnaire",
+        "Simple sign-up on the external platform",
+        "Good fit for casual US browsing on mobile",
+      ],
+      comparison: {
+        focus: "Playful dating",
+        pace: "Quick browse",
+        vibe: "Light-hearted",
       },
     },
     {
@@ -37,6 +51,20 @@ export const usa: CountryPageData = {
       },
     },
     {
+      slug: "milffinder",
+      bestFor: "Adults who want to meet experienced, mature women",
+      features: [
+        "Mature dating niche with a simple interface",
+        "Search by preference on the platform",
+        "Free registration for adults 18+",
+      ],
+      comparison: {
+        focus: "Mature dating",
+        pace: "Preference first",
+        vibe: "Direct",
+      },
+    },
+    {
       slug: "singleflirt",
       bestFor: "Singles who prefer flirty chat before meeting",
       features: [
@@ -47,8 +75,26 @@ export const usa: CountryPageData = {
       comparison: {
         focus: "Flirt and chat",
         pace: "Conversation first",
-        vibe: "Playful",
+        vibe: "Warm",
       },
+    },
+  ],
+  nicheOffers: [
+    {
+      slug: "gaybloom",
+      blurb: "US-exclusive gay dating with a conversation-first community.",
+    },
+    {
+      slug: "transdate",
+      blurb: "Trans-inclusive dating for transgender singles and admirers.",
+    },
+    {
+      slug: "manfinder",
+      blurb: "Men seeking men for dates, chats and local connections.",
+    },
+    {
+      slug: "grannyhunter",
+      blurb: "Senior-oriented dating for adults meeting older singles.",
     },
   ],
   faqs: [
@@ -58,14 +104,14 @@ export const usa: CountryPageData = {
         "The offers on this page are selected for adults in the United States. Availability can still vary by platform, so the external site is the final source of truth after you click through.",
     },
     {
+      question: "Which US offer is featured first?",
+      answer:
+        "NaughtyCharm is listed first for the United States, followed by CheekyCrush, RealSexClub, MilfFinder and Singleflirt. GayBloom is highlighted under other niches as a US-exclusive gay dating option.",
+    },
+    {
       question: "Do I create an account on DateFinder Offers?",
       answer:
         "No. This page only helps you compare options. Any registration happens on the third-party dating platform you choose to visit.",
-    },
-    {
-      question: "Are the links affiliate links?",
-      answer:
-        "Yes. If you click an offer and later register or purchase on the external platform, we may earn a commission at no extra cost to you. See our affiliate disclosure for details.",
     },
     {
       question: "Is this site only for adults?",
@@ -75,5 +121,5 @@ export const usa: CountryPageData = {
   ],
   metaTitle: "USA Adult Dating Offers | DateFinder Offers",
   metaDescription:
-    "Compare adult dating platforms for the United States. See FuckFinder, RealSexClub and Singleflirt side by side, then visit the site that fits you. 18+ only.",
+    "Compare adult dating platforms for the United States. See NaughtyCharm, CheekyCrush, RealSexClub, MilfFinder and Singleflirt, then visit the site that fits you. 18+ only.",
 };

@@ -18,6 +18,13 @@ export type CountryOfferCopy = {
   };
 };
 
+export type CountryNicheOffer = {
+  slug: string;
+  blurb: string;
+  /** Highlight the top niche pick for this market. */
+  highlight?: boolean;
+};
+
 export type CountryPageData = {
   /** URL segment, e.g. "usa". */
   slug: string;
@@ -28,6 +35,7 @@ export type CountryPageData = {
   /** Offer slugs in display order; first entry is featured. */
   offerSlugs: string[];
   offers: CountryOfferCopy[];
+  nicheOffers?: CountryNicheOffer[];
   faqs: CountryFaq[];
   metaTitle: string;
   metaDescription: string;
@@ -37,4 +45,6 @@ export type CountryPageData = {
   compareIntro?: string;
   faqHeading?: string;
   bottomCtaHeading?: string;
+  nicheHeading?: string;
+  nicheIntro?: string;
 };

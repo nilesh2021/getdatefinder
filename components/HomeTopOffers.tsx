@@ -8,6 +8,7 @@ import { goHref } from "@/lib/tracking";
 import { Container } from "@/components/Container";
 import { OfferLogo } from "@/components/OfferLogo";
 import { ExternalLinkIcon } from "@/components/Icons";
+import { ReviewLink } from "@/components/ReviewLink";
 
 export function HomeTopOffers() {
   const offers = getOffersByIds(HOME_TOP_OFFER_IDS).map(toPublicOffer);
@@ -30,7 +31,7 @@ export function HomeTopOffers() {
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
           Three adult dating platforms to start with. Prefer a country shortlist? Use the chooser
-          above for USA, Germany, UK or Canada.
+          above, or open the reviews hub for every SOI offer.
         </p>
 
         <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -89,6 +90,7 @@ export function HomeTopOffers() {
                       <ExternalLinkIcon className="h-4 w-4 shrink-0" />
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
+                    <ReviewLink offerId={offer.id} />
                   </div>
                 </div>
               </article>

@@ -6,18 +6,18 @@ import { Hero } from "@/components/Hero";
 import { AffiliateStrip } from "@/components/AffiliateStrip";
 import { CountryChooser } from "@/components/CountryChooser";
 import { HomeTopOffers } from "@/components/HomeTopOffers";
-import { AiCompanionsSection } from "@/components/AiCompanionsSection";
 import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ExploreLinks } from "@/components/ExploreLinks";
+import { HomeHubLinks } from "@/components/HomeHubLinks";
 import { Container } from "@/components/Container";
 
 const pageTitle = "DateFinder | GetDateFinder Adult Dating Site Comparisons";
 const pageDescription =
-  "DateFinder (GetDateFinder) compares adult dating sites for the USA, UK, Germany and Canada. Browse shortlists, then visit the platform that fits you. 18+ only.";
+  "DateFinder (GetDateFinder) compares adult dating sites for the USA, UK, Canada, Australia, Germany, Austria, France, Denmark, Sweden, Norway and Finland. Browse shortlists, reviews and niche hubs, then visit the platform that fits you. 18+ only.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -78,8 +78,8 @@ export default function Home() {
         <Hero />
         <AffiliateStrip />
         <CountryChooser />
+        <HomeHubLinks />
         <HomeTopOffers />
-        <AiCompanionsSection />
         <Features />
         <HowItWorks />
         <Faq />

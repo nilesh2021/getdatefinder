@@ -5,8 +5,8 @@ export const germany: CountryPageData = {
   name: "Germany",
   headline: "Adult dating offers for Germany",
   intro:
-    "A focused shortlist for adults in Germany. Start with the discreet German-language option, or compare it with broader casual platforms before you click through.",
-  offerSlugs: ["fremdgehen69", "fuckfinder", "realsexclub"],
+    "A focused shortlist for adults in Germany. Start with the discreet German-language option, then compare broader casual platforms before you click through.",
+  offerSlugs: ["fremdgehen69", "fuckfinder", "realsexclub", "singleflirt", "dirtydating"],
   offers: [
     {
       slug: "fremdgehen69",
@@ -50,12 +50,50 @@ export const germany: CountryPageData = {
         vibe: "Candid",
       },
     },
+    {
+      slug: "singleflirt",
+      bestFor: "Singles in Germany who want flirty chat first",
+      features: [
+        "Conversation-led matching on the platform",
+        "Browse local singles after a light signup",
+        "Free registration for adults 18+",
+      ],
+      comparison: {
+        focus: "Flirt and chat",
+        pace: "Chat first",
+        vibe: "Playful",
+      },
+    },
+    {
+      slug: "dirtydating",
+      bestFor: "Adults who prefer a bold, casual German-market browse",
+      features: [
+        "Direct casual dating with a bold tone",
+        "Chat and browse without extra steps",
+        "Quick email signup on the external site",
+      ],
+      comparison: {
+        focus: "Bold casual",
+        pace: "Fast browse",
+        vibe: "Direct",
+      },
+    },
+  ],
+  nicheOffers: [
+    {
+      slug: "fetishpartner",
+      blurb: "Alternative lifestyle dating for open-minded adults in Germany.",
+    },
+    {
+      slug: "grannyhunter",
+      blurb: "Senior-oriented dating for people meeting older singles.",
+    },
   ],
   faqs: [
     {
       question: "Which offer is featured for Germany?",
       answer:
-        "Fremdgehen69 is listed first because it is aimed at discreet, German-speaking adults. FuckFinder and RealSexClub sit beside it as broader casual alternatives.",
+        "Fremdgehen69 is listed first because it is aimed at discreet, German-speaking adults. FuckFinder, RealSexClub, Singleflirt and DirtyDating sit beside it as broader casual alternatives.",
     },
     {
       question: "Will the sites open in German?",
@@ -75,5 +113,5 @@ export const germany: CountryPageData = {
   ],
   metaTitle: "Germany Adult Dating Offers | DateFinder Offers",
   metaDescription:
-    "Compare adult dating platforms for Germany. See Fremdgehen69, FuckFinder and RealSexClub, then open the site that fits what you want. 18+ only.",
+    "Compare adult dating platforms for Germany. See Fremdgehen69, FuckFinder, RealSexClub, Singleflirt and DirtyDating, then open the site that fits what you want. 18+ only.",
 };

@@ -28,8 +28,8 @@ export function FinalCta() {
             Choose a <span className="text-accent-italic">country</span> and compare offers
           </h2>
           <p className="relative mx-auto mt-6 max-w-lg text-base leading-8 text-ink-600 sm:text-lg">
-            Open the USA, Germany, UK or Canada pages for a focused shortlist, or read the
-            personalized virtual relationship guide before you visit an external platform.
+            Open a country page, the reviews hub, or a niche hub for a focused
+            shortlist, then visit the external platform that fits you.
           </p>
 
           <div className="relative mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -41,10 +41,10 @@ export function FinalCta() {
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <Link
-              href="/personalized-virtual-relationship"
+              href="/#offers"
               className="inline-flex items-center gap-2 rounded-full border border-brand-500/35 bg-white px-7 py-3.5 text-base font-semibold text-brand-700 shadow-sm hover:bg-brand-50"
             >
-              Personalized virtual relationship
+              See top offers
             </Link>
           </div>
         </div>

@@ -31,7 +31,7 @@ export function Hero() {
 
             <p className="mt-5 max-w-md text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">
               GetDateFinder helps adults compare dating platforms without creating an account here.
-              Open a country shortlist or a companion page, then visit the external site that fits.
+              Open a country shortlist, then visit the external site that fits.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -57,17 +57,9 @@ export function Hero() {
                   <Link href={item.href} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
                     {item.label}
                   </Link>
-                  {index < countryChooser.length - 1 ? ", " : ""}
+                  {index < countryChooser.length - 1 ? ", " : "."}
                 </span>
               ))}
-              {" or "}
-              <Link
-                href="/personalized-virtual-relationship"
-                className="font-semibold text-brand-700 underline-offset-2 hover:underline"
-              >
-                personalized virtual relationship
-              </Link>
-              .
             </p>
 
             <p className="mt-6 flex items-center gap-2.5 text-sm text-ink-500">
@@ -96,7 +88,7 @@ export function Hero() {
               />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                 <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-brand-700">
-                  USA · Germany · UK · Canada
+                  11 country shortlists · reviews · niche hubs
                 </p>
                 <p className="mt-2 font-display text-2xl font-medium text-ink-900 sm:text-3xl">
                   Country shortlists ready

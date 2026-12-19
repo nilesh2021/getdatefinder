@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getOfferById } from "@/lib/offers";
-import { buildTrackedAffiliateUrl } from "@/lib/tracking";
+import { buildTrackedAffiliateUrl, isLiveAffiliateUrl } from "@/lib/tracking";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -15,7 +15,7 @@ export async function GET(request: Request, context: RouteContext) {
   const { id } = await context.params;
   const offer = getOfferById(id);
 
-  if (!offer) {
+  if (!offer || !isLiveAffiliateUrl(offer.url)) {
     redirect("/");
   }
 

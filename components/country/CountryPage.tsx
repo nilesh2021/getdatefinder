@@ -1,15 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { CountryPageData } from "@/lib/countries/types";
 import { getOfferById, toPublicOffer } from "@/lib/offers";
 import { goHref } from "@/lib/tracking";
-import { countryChooser } from "@/lib/countries";
-import { affiliateDisclosureShort, footerLinks, siteConfig } from "@/lib/site";
 import { Container } from "@/components/Container";
 import { Header } from "@/components/Header";
 import { OfferLogo } from "@/components/OfferLogo";
 import { CheckIcon, ExternalLinkIcon, ShieldIcon } from "@/components/Icons";
 import { ExploreLinks } from "@/components/ExploreLinks";
+import { ReviewLink } from "@/components/ReviewLink";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
+import { SiteFooter } from "@/components/SiteFooter";
 
 type CountryPageProps = {
   data: CountryPageData;
@@ -63,6 +63,14 @@ export function CountryPage({ data }: CountryPageProps) {
     })
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+  const resolvedNiches = (data.nicheOffers ?? [])
+    .map((niche) => {
+      const offer = getOfferById(niche.slug);
+      if (!offer) return null;
+      return { ...niche, offer: toPublicOffer(offer) };
+    })
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -90,9 +98,10 @@ export function CountryPage({ data }: CountryPageProps) {
         }
       />
 
-      <main id="main" className="flex-1 pb-16">
+      <main id="main" className="flex-1 pb-24 sm:pb-16">
         {/* Hero */}
         <section
+          id="country-hero"
           aria-labelledby="country-hero-heading"
           className="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16"
         >
@@ -141,7 +150,7 @@ export function CountryPage({ data }: CountryPageProps) {
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
               {data.offersIntro ??
-                "Each card summarises what the platform is best for. Buttons open the live site through a tracked affiliate link."}
+                "Each card summarises what the platform is best for. Visit buttons open the live site through a tracked affiliate link. Use Read full review when a DateFinder review is available."}
             </p>
 
             <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
@@ -187,6 +196,7 @@ export function CountryPage({ data }: CountryPageProps) {
                           placement="card"
                           label={`Visit ${offer.name}`}
                         />
+                        <ReviewLink offerId={offer.id} />
                       </div>
                     </div>
                   </article>
@@ -343,34 +353,52 @@ export function CountryPage({ data }: CountryPageProps) {
           </section>
         ) : null}
 
-        {/* Other niches */}
-        <section aria-labelledby="country-niches-heading" className="border-t border-brand-400/15 py-10">
-          <Container>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 id="country-niches-heading" className="font-display text-xl font-medium text-ink-900">
-                  Other niches
-                </h2>
-                <p className="mt-1 text-sm text-ink-600">
-                  Looking for men seeking men? Try Manfinder.
-                </p>
-              </div>
-              <a
-                href={goHref("manfinder", country, "niche")}
-                data-offer="manfinder"
-                data-country={country}
-                data-placement="niche"
-                target="_blank"
-                rel="noopener noreferrer nofollow sponsored"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-500/35 bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50"
-              >
-                Visit Manfinder
-                <ExternalLinkIcon className="h-4 w-4" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </Container>
-        </section>
+        {resolvedNiches.length > 0 ? (
+          <section aria-labelledby="country-niches-heading" className="border-t border-brand-400/15 py-10">
+            <Container>
+              <h2 id="country-niches-heading" className="font-display text-xl font-medium text-ink-900">
+                {data.nicheHeading ?? "Other niches"}
+              </h2>
+              <p className="mt-1 text-sm text-ink-600">
+                {data.nicheIntro ?? "Compare niche platforms for this market, then open the one that fits."}
+              </p>
+              <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {resolvedNiches.map((niche) => (
+                  <li
+                    key={niche.slug}
+                    className={`rounded-2xl border bg-white px-5 py-5 shadow-sm ${
+                      niche.highlight
+                        ? "border-brand-500/45 ring-1 ring-brand-400/30"
+                        : "border-brand-400/20"
+                    }`}
+                  >
+                    {niche.highlight ? (
+                      <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-brand-700">
+                        Top niche pick
+                      </p>
+                    ) : null}
+                    <p className="mt-1 font-display text-lg font-medium text-ink-900">{niche.offer.name}</p>
+                    <p className="mt-2 text-sm leading-6 text-ink-600">{niche.blurb}</p>
+                    <a
+                      href={goHref(niche.offer.id, country, "niche")}
+                      data-offer={niche.offer.id}
+                      data-country={country}
+                      data-placement="niche"
+                      target="_blank"
+                      rel="noopener noreferrer nofollow sponsored"
+                      className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-brand-500/35 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 shadow-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50"
+                    >
+                      Visit {niche.offer.name}
+                      <ExternalLinkIcon className="h-4 w-4" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <ReviewLink offerId={niche.offer.id} className="items-start justify-start" />
+                  </li>
+                ))}
+              </ul>
+            </Container>
+          </section>
+        ) : null}
 
         <section aria-labelledby="country-related-heading" className="border-t border-brand-400/15 py-10">
           <Container>
@@ -382,43 +410,15 @@ export function CountryPage({ data }: CountryPageProps) {
         </section>
       </main>
 
-      <footer className="border-t border-brand-400/15 bg-surface/80 py-10">
-        <Container>
-          <p className="text-center text-[0.7rem] leading-5 text-ink-500 sm:text-xs">
-            <span className="font-semibold uppercase tracking-[0.12em] text-brand-700">18+ only</span>
-            <span className="mx-2 text-ink-400" aria-hidden="true">
-              ·
-            </span>
-            {affiliateDisclosureShort}
-          </p>
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-600">
-            <li>
-              <Link href="/" className="hover:text-ink-900">
-                {siteConfig.shortName}
-              </Link>
-            </li>
-            {countryChooser.map((item) => (
-              <li key={item.slug}>
-                <Link href={item.href} className="hover:text-ink-900">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/personalized-virtual-relationship" className="hover:text-ink-900">
-                Personalized virtual relationship
-              </Link>
-            </li>
-            {footerLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="hover:text-ink-900">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </footer>
+      <SiteFooter />
+      {featuredOffer ? (
+        <MobileStickyCta
+          offerId={featuredOffer.id}
+          offerName={featuredOffer.name}
+          country={country}
+          heroId="country-hero"
+        />
+      ) : null}
     </>
   );
 }

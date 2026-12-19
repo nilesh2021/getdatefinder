@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { countrySlugs } from "@/lib/countries";
-import { sexEmulatorKeywordPaths } from "@/lib/sex-emulator-keyword-landings";
+import { nicheSlugs } from "@/lib/niches";
+import { reviewSlugs } from "@/lib/reviews";
 import { footerLinks, siteConfig } from "@/lib/site";
 
-const lastModified = new Date("2026-12-18");
+const lastModified = new Date("2026-12-19");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -19,8 +20,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
-    ...sexEmulatorKeywordPaths.map((path) => ({
-      url: `${siteConfig.url}${path}`,
+    {
+      url: `${siteConfig.url}/reviews`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    ...nicheSlugs.map((slug) => ({
+      url: `${siteConfig.url}/${slug}`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
+    ...reviewSlugs.map((slug) => ({
+      url: `${siteConfig.url}/${slug}`,
       lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.8,

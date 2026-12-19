@@ -20,7 +20,37 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/sex-emulator",
-        destination: "/personalized-virtual-relationship",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/personalized-virtual-relationship",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/private-virtual-companion",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/interactive-adult-experience",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/virtual-romantic-companion",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/realistic-virtual-experience",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/go/sexemulator",
+        destination: "/",
         statusCode: 301,
       },
     ];

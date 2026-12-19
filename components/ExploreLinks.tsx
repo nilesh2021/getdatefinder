@@ -1,46 +1,55 @@
 import Link from "next/link";
 import { countryChooser } from "@/lib/countries";
+import { nicheChooser } from "@/lib/niches";
 
 type ExploreLinksProps = {
-  /** Hide the current country from the list. */
+  /** Hide the current country or hub from the list. */
   currentSlug?: string;
   className?: string;
-  tone?: "default" | "pink";
 };
 
-const personalizedPath = "/personalized-virtual-relationship";
+const extraPages = [
+  { slug: "reviews", href: "/reviews", label: "Offer reviews" },
+  ...nicheChooser.map((item) => ({
+    slug: item.slug,
+    href: item.href,
+    label: item.label,
+  })),
+];
 
-/** Crawlable links between country pages and the active companion landing. */
+/** Crawlable links between country, review and niche pages. */
 export function ExploreLinks({
   currentSlug,
   className = "",
-  tone = "default",
 }: ExploreLinksProps) {
+  const items = countryChooser.filter((item) => item.slug !== currentSlug);
+  const extras = extraPages.filter((item) => item.slug !== currentSlug);
   const linkClass =
-    tone === "pink"
-      ? "hover:text-[#d6006f]"
-      : "text-brand-700 underline-offset-2 hover:underline hover:text-brand-800";
-  const labelClass = tone === "pink" ? "text-[#8a6577]" : "text-ink-600";
+    "text-brand-700 underline-offset-2 hover:underline hover:text-brand-800";
 
   return (
     <nav aria-label="Related DateFinder pages" className={className}>
-      <p className={`text-sm ${labelClass}`}>
+      <p className="text-sm text-ink-600">
         Explore more on DateFinder:{" "}
-        {countryChooser
-          .filter((item) => item.slug !== currentSlug)
-          .map((item, index, list) => (
-            <span key={item.slug}>
-              <Link href={item.href} className={linkClass}>
-                {item.label} adult dating
-              </Link>
-              {index < list.length - 1 ? ", " : ""}
-            </span>
-          ))}
-        {", "}
-        <Link href={personalizedPath} className={linkClass}>
-          personalized virtual relationship
-        </Link>
-        .
+        {items.map((item, index, list) => (
+          <span key={item.slug}>
+            <Link href={item.href} className={linkClass}>
+              {item.label} adult dating
+            </Link>
+            {index < list.length - 1 ? ", " : "."}
+          </span>
+        ))}
+      </p>
+      <p className="mt-2 text-sm text-ink-600">
+        Also browse{" "}
+        {extras.map((item, index, list) => (
+          <span key={item.slug}>
+            <Link href={item.href} className={linkClass}>
+              {item.label}
+            </Link>
+            {index < list.length - 1 ? ", " : "."}
+          </span>
+        ))}
       </p>
     </nav>
   );

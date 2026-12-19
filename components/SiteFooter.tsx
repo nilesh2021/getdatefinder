@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { affiliateDisclosureShort, footerLinks, siteConfig } from "@/lib/site";
 import { countryChooser } from "@/lib/countries";
+import { nicheChooser } from "@/lib/niches";
 import { Container } from "@/components/Container";
+
+const hubLinks = [
+  { href: "/reviews", label: "Reviews" },
+  ...nicheChooser.map((item) => ({ href: item.href, label: item.label })),
+];
 
 export function SiteFooter() {
   return (
@@ -27,11 +33,13 @@ export function SiteFooter() {
               </Link>
             </li>
           ))}
-          <li>
-            <Link href="/personalized-virtual-relationship" className="hover:text-ink-900">
-              Personalized virtual relationship
-            </Link>
-          </li>
+          {hubLinks.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="hover:text-ink-900">
+                {link.label}
+              </Link>
+            </li>
+          ))}
           {footerLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="hover:text-ink-900">

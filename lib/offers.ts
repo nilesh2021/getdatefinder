@@ -6,13 +6,15 @@
  * listing pages read from `offers` directly.
  *
  * `url` must be the exact affiliate/tracking link supplied by the network.
+ * New Phase 2 SOI offers use `TODO_CRAKREVENUE_URL_<OFFER_ID>` until the
+ * live CrakRevenue tracking URL is pasted in.
  */
 export type Offer = {
   /** URL-safe unique id (used as a React key and anchor). */
   id: string;
   /** Display name of the external dating platform. */
   name: string;
-  /** Exact affiliate tracking URL. Never replace with a placeholder. */
+  /** Exact affiliate tracking URL, or a TODO_CRAKREVENUE_URL_* placeholder. */
   url: string;
   /** One or two sentence, non-explicit description. */
   description: string;
@@ -38,8 +40,20 @@ export type Offer = {
 };
 
 /** Markets where the general adult offers are most relevant. */
-const GENERAL_REGIONS = ["USA", "Germany", "UK", "Canada", "Australia"];
-const GERMANY_REGIONS = ["Germany"];
+const GENERAL_REGIONS = [
+  "USA",
+  "Germany",
+  "UK",
+  "Canada",
+  "Australia",
+  "Austria",
+  "France",
+  "Denmark",
+  "Sweden",
+  "Norway",
+  "Finland",
+];
+const GERMANY_REGIONS = ["Germany", "Austria"];
 
 /** Homepage spotlight order (featured first). */
 export const HOME_TOP_OFFER_IDS = ["fuckfinder", "realsexclub", "singleflirt"] as const;
@@ -128,26 +142,28 @@ export const offers: Offer[] = [
   {
     id: "naughtycharm",
     name: "NaughtyCharm",
-    url: "https://t.aslr1.com/358917/10376/0?po=6456&aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_NAUGHTYCHARM", // CrakRevenue offer ID 10376
     description:
       "A flirty adult dating platform designed for playful conversations and relaxed connections.",
     features: ["Flirt focused messaging", "Relaxed atmosphere", "Browse nearby members"],
     category: "Flirt and chat",
     tags: ["Adult"],
     listed: false,
+    regions: ["USA", "UK"],
     image: "/images/real-mature.jpg",
     imageAlt: "Portrait of a woman outdoors at sunset",
   },
   {
     id: "milffinder",
     name: "MilfFinder",
-    url: "https://t.aslr1.com/358917/4999?aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_MILFFINDER", // CrakRevenue offer ID 7455
     description:
       "A dating platform aimed at adults looking to meet experienced, mature women online.",
     features: ["Mature dating niche", "Search by preference", "Simple interface"],
     category: "Mature dating",
     tags: ["Adult"],
     listed: false,
+    regions: ["USA", "UK", "France", "Sweden"],
     image: "/images/real-mature.jpg",
     imageAlt: "Portrait of a woman outdoors at sunset",
   },
@@ -167,7 +183,7 @@ export const offers: Offer[] = [
   {
     id: "grannyhunter",
     name: "Grannyhunter",
-    url: "https://t.aslr1.com/358917/7570?aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_GRANNYHUNTER", // CrakRevenue offer ID 10090
     description:
       "A senior-oriented adult dating platform for people interested in meeting older singles.",
     features: ["Senior dating niche", "Age focused search", "Easy to navigate"],
@@ -180,20 +196,21 @@ export const offers: Offer[] = [
   {
     id: "gaybloom",
     name: "GayBloom",
-    url: "https://t.aslr1.com/358917/10378/0?po=6456&aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_GAYBLOOM", // CrakRevenue offer ID 10576
     description:
       "A modern gay dating website with a fresh design and a focus on genuine conversations.",
     features: ["Modern design", "Conversation first", "Inclusive community"],
     category: "Gay dating",
     tags: ["Gay"],
     listed: false,
+    regions: ["USA"],
     image: "/images/real-man-2.jpg",
     imageAlt: "Portrait of a man looking at the camera",
   },
   {
     id: "fetishpartner",
     name: "FetishPartner",
-    url: "https://t.aslr1.com/358917/5055?aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_FETISHPARTNER", // CrakRevenue offer ID 7645
     description:
       "An alternative lifestyle dating platform for open-minded adults with specific interests.",
     features: ["Alternative lifestyle niche", "Interest based matching", "Private profiles"],
@@ -206,7 +223,7 @@ export const offers: Offer[] = [
   {
     id: "dirtydating",
     name: "DirtyDating",
-    url: "https://t.aslr1.com/358917/5421?aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_DIRTYDATING", // CrakRevenue offer ID 8043
     description:
       "An adult dating website for adults who prefer a bold, casual approach to meeting people online.",
     features: ["Casual dating focus", "Bold, direct style", "Chat and browse"],
@@ -219,26 +236,28 @@ export const offers: Offer[] = [
   {
     id: "cheekycrush",
     name: "CheekyCrush",
-    url: "https://t.aslr1.com/358917/10377/0?po=6456&aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_CHEEKYCRUSH", // CrakRevenue offer ID 10079
     description:
       "A light-hearted flirt and dating platform for adults looking for fun, playful matches.",
     features: ["Playful matching", "Light-hearted vibe", "Simple sign-up on the platform"],
     category: "Flirt and chat",
     tags: ["Adult"],
     listed: false,
+    regions: ["USA", "UK", "Australia"],
     image: "/images/real-portrait.jpg",
     imageAlt: "Portrait of a woman against a pink background",
   },
   {
     id: "transdate",
     name: "TransDate",
-    url: "https://t.aslr1.com/358917/6497?aff_sub5=SF_006OG000004lmDN",
+    url: "TODO_CRAKREVENUE_URL_TRANSDATE", // CrakRevenue offer ID 9144
     description:
       "A trans-inclusive dating website welcoming transgender singles and the people who want to meet them.",
     features: ["Trans inclusive", "Respectful community", "Profile based discovery"],
     category: "Trans dating",
     tags: ["Trans"],
     listed: false,
+    regions: ["USA", "UK", "Canada", "Australia", "Denmark"],
     image: "/images/real-portrait.jpg",
     imageAlt: "Portrait of a woman against a pink background",
   },
@@ -254,23 +273,6 @@ export const offers: Offer[] = [
     listed: false,
     image: "/images/real-mature.jpg",
     imageAlt: "Portrait of a woman outdoors at sunset",
-  },
-  {
-    id: "sexemulator",
-    name: "SexEmulator",
-    url: "https://t.bbwafx.com/358917/9294/0?aff_sub5=SF_006OG000004lmDN",
-    description:
-      "SexEmulator is a fully interactive adult game where you create, customize and train your own virtual sex doll and explore your fantasies.",
-    features: [
-      "Create and customize your sex doll",
-      "Train skills and preferences",
-      "Premade pornstar dolls",
-    ],
-    category: "Adult games",
-    tags: ["Games"],
-    listed: false,
-    image: "/images/sex-emulator-doll.jpg",
-    imageAlt: "Sex Emulator character creator with a 3D virtual sex doll",
   },
 ];
 
