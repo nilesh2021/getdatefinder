@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export function ScrollToTop() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const hideOnLp = pathname?.startsWith("/lp/") || pathname === "/lp";
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400);
@@ -12,7 +15,7 @@ export function ScrollToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!visible) return null;
+  if (hideOnLp || !visible) return null;
 
   return (
     <button

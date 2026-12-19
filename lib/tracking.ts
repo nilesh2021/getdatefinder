@@ -47,6 +47,11 @@ const ALLOWED_COUNTRIES = new Set([
   "realsexclub-alternatives",
   "manfinder-alternatives",
   "transdate-alternatives",
+  "us",
+  "at",
+  "ca",
+  "au",
+  "dk",
 ]);
 
 const ALLOWED_PLACEMENTS = new Set([
@@ -64,7 +69,11 @@ const ALLOWED_PLACEMENTS = new Set([
   "alternatives",
   "de_hero",
   "de_card",
+  "lp_quiz",
 ]);
+
+const LP_PLACEMENT_PATTERN = /^lp_[a-z0-9_-]{1,24}$/;
+const LP_SRC_PATTERN = /^[a-z0-9_-]{1,24}$/;
 
 export type GoPlacement =
   | "hero"
@@ -81,6 +90,7 @@ export type GoPlacement =
   | "alternatives"
   | "de_hero"
   | "de_card"
+  | "lp_quiz"
   | "unknown";
 
 function normalizeCountry(value: string | null | undefined): string {
@@ -90,7 +100,32 @@ function normalizeCountry(value: string | null | undefined): string {
 
 function normalizePlacement(value: string | null | undefined): string {
   const trimmed = value?.trim().toLowerCase() ?? "";
-  return ALLOWED_PLACEMENTS.has(trimmed) ? trimmed : "unknown";
+  if (ALLOWED_PLACEMENTS.has(trimmed) || LP_PLACEMENT_PATTERN.test(trimmed)) {
+    return trimmed;
+  }
+  return "unknown";
+}
+
+/** Map an optional `src` query value to a safe `lp_*` placement. */
+export function lpPlacementFromSrc(src: string | null | undefined): string {
+  const trimmed = src?.trim().toLowerCase() ?? "";
+  if (!trimmed || !LP_SRC_PATTERN.test(trimmed)) {
+    return "lp_quiz";
+  }
+  return `lp_${trimmed}`;
+}
+
+/** Keep a requested geo only when the lander lists it as supported. */
+export function resolveLpCountry(
+  geo: string | null | undefined,
+  defaultCountry: string,
+  supportedCountries: readonly string[],
+): string {
+  const trimmed = geo?.trim().toLowerCase() ?? "";
+  if (trimmed && supportedCountries.includes(trimmed)) {
+    return trimmed;
+  }
+  return defaultCountry;
 }
 
 /** Build a cloaked /go link with country + placement query params. */
