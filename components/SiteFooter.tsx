@@ -40,6 +40,11 @@ export function SiteFooter() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/de" className="hover:text-ink-900">
+              Deutsch (DE/AT)
+            </Link>
+          </li>
           {footerLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="hover:text-ink-900">

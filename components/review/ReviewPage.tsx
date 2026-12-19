@@ -3,6 +3,7 @@ import { getOfferById, toPublicOffer } from "@/lib/offers";
 import type { OfferReview } from "@/lib/reviews";
 import { getReviewBySlug } from "@/lib/reviews";
 import { goHref } from "@/lib/tracking";
+import { getReviewIntentLinks } from "@/lib/intent-links";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Container } from "@/components/Container";
@@ -52,6 +53,7 @@ export function ReviewPage({ review }: ReviewPageProps) {
   const relatedReviews = review.relatedReviewSlugs
     .map((slug) => getReviewBySlug(slug))
     .filter((item): item is OfferReview => Boolean(item));
+  const intentLinks = getReviewIntentLinks(review.slug);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -209,6 +211,28 @@ export function ReviewPage({ review }: ReviewPageProps) {
             </p>
           </Container>
         </section>
+
+        {intentLinks.length > 0 ? (
+          <section className="bg-surface-raised/60 py-12 sm:py-16">
+            <Container>
+              <h2 className="font-display text-2xl font-medium text-ink-900">
+                Compare, alternatives and related pages
+              </h2>
+              <ul className="mt-5 flex flex-wrap gap-3">
+                {intentLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-flex rounded-full border border-brand-500/35 bg-white px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Container>
+          </section>
+        ) : null}
 
         <section className="py-12 sm:py-16">
           <Container>

@@ -10,6 +10,7 @@ type ExploreLinksProps = {
 
 const extraPages = [
   { slug: "reviews", href: "/reviews", label: "Offer reviews" },
+  { slug: "de", href: "/de", label: "Deutsch (DE/AT)" },
   ...nicheChooser.map((item) => ({
     slug: item.slug,
     href: item.href,

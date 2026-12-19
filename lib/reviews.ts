@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangPairs, languageAlternates } from "@/lib/hreflang";
 import { siteConfig } from "@/lib/site";
 
 export type ReviewFaq = {
@@ -875,12 +876,22 @@ export function requireReview(slug: string): OfferReview {
   return review;
 }
 
+const reviewHreflang: Record<string, { en: string; de: string }> = {
+  "fremdgehen69-review": hreflangPairs.fremdgehen69,
+  "fuckfinder-review": hreflangPairs.fuckfinder,
+  "fetishpartner-review": hreflangPairs.fetishpartner,
+};
+
 export function reviewMetadata(slug: string): Metadata {
   const review = requireReview(slug);
+  const pair = reviewHreflang[review.slug];
   return {
     title: { absolute: review.title },
     description: review.description,
-    alternates: { canonical: `/${review.slug}` },
+    alternates: {
+      canonical: `/${review.slug}`,
+      ...(pair ? { languages: languageAlternates(pair.en, pair.de) } : {}),
+    },
     openGraph: {
       title: review.title,
       description: review.description,

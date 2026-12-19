@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CountryPageData } from "@/lib/countries/types";
 import { getOfferById, toPublicOffer } from "@/lib/offers";
 import { goHref } from "@/lib/tracking";
@@ -136,6 +137,16 @@ export function CountryPage({ data }: CountryPageProps) {
               <ShieldIcon className="h-4 w-4 shrink-0 text-brand-700" />
               External dating sites open in a new tab.
             </p>
+            {country === "germany" || country === "austria" ? (
+              <p className="mt-4 text-sm">
+                <Link
+                  href="/de"
+                  className="font-semibold text-brand-700 underline-offset-2 hover:underline"
+                >
+                  Deutsch (DE/AT)
+                </Link>
+              </p>
+            ) : null}
           </Container>
         </section>
 

@@ -36,6 +36,17 @@ const ALLOWED_COUNTRIES = new Set([
   "grannyhunter-review",
   "dirtydating-review",
   "fetishpartner-review",
+  "de",
+  "naughtycharm-vs-cheekycrush",
+  "fremdgehen69-vs-fuckfinder",
+  "gaybloom-vs-manfinder",
+  "milffinder-vs-grannyhunter",
+  "realsexclub-vs-singleflirt",
+  "fremdgehen69-alternatives",
+  "fuckfinder-alternatives",
+  "realsexclub-alternatives",
+  "manfinder-alternatives",
+  "transdate-alternatives",
 ]);
 
 const ALLOWED_PLACEMENTS = new Set([
@@ -48,6 +59,11 @@ const ALLOWED_PLACEMENTS = new Set([
   "home_card",
   "sticky_mobile",
   "review",
+  "vs_hero",
+  "vs_table",
+  "alternatives",
+  "de_hero",
+  "de_card",
 ]);
 
 export type GoPlacement =
@@ -60,6 +76,11 @@ export type GoPlacement =
   | "header"
   | "sticky_mobile"
   | "review"
+  | "vs_hero"
+  | "vs_table"
+  | "alternatives"
+  | "de_hero"
+  | "de_card"
   | "unknown";
 
 function normalizeCountry(value: string | null | undefined): string {

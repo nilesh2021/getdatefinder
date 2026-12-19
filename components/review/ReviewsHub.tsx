@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Container } from "@/components/Container";
 import { ExternalLinkIcon } from "@/components/Icons";
 import { ExploreLinks } from "@/components/ExploreLinks";
+import { alternativesHubLinks, vsHubLinks } from "@/lib/intent-links";
 
 function supportedCountries(review: (typeof offerReviews)[number]) {
   const labels = review.countries.map((country) => country.label.replace(" adult dating", ""));
@@ -97,6 +98,60 @@ export function ReviewsHub() {
             </section>
           );
         })}
+
+        <section className="py-10 sm:py-14">
+          <Container>
+            <h2 className="font-display text-3xl font-medium text-ink-900">Head-to-head comparisons</h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
+              Open a VS page when you already have two shortlisted offers and want a side-by-side verdict.
+            </p>
+            <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {vsHubLinks.map((item) => (
+                <li key={item.href}>
+                  <article className="flex h-full flex-col rounded-[1.35rem] border border-hairline bg-surface px-5 py-6 shadow-card sm:px-6">
+                    <h3 className="font-display text-2xl font-medium text-ink-900">{item.label}</h3>
+                    <p className="mt-3 text-sm leading-6 text-ink-600">{item.blurb}</p>
+                    <div className="mt-auto pt-5">
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center justify-center rounded-full border border-brand-500/35 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+                      >
+                        Open comparison
+                      </Link>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+
+        <section className="py-10 sm:py-14">
+          <Container>
+            <h2 className="font-display text-3xl font-medium text-ink-900">Offer alternatives</h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-ink-600">
+              Use these pages when the original offer is close, but you want another approved SOI option for the same markets.
+            </p>
+            <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {alternativesHubLinks.map((item) => (
+                <li key={item.href}>
+                  <article className="flex h-full flex-col rounded-[1.35rem] border border-hairline bg-surface px-5 py-6 shadow-card sm:px-6">
+                    <h3 className="font-display text-2xl font-medium text-ink-900">{item.label}</h3>
+                    <p className="mt-3 text-sm leading-6 text-ink-600">{item.blurb}</p>
+                    <div className="mt-auto pt-5">
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center justify-center rounded-full border border-brand-500/35 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+                      >
+                        See alternatives
+                      </Link>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
 
         <section className="border-t border-brand-400/15 py-10">
           <Container>
