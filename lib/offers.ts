@@ -6,15 +6,13 @@
  * listing pages read from `offers` directly.
  *
  * `url` must be the exact affiliate/tracking link supplied by the network.
- * New Phase 2 SOI offers use `TODO_CRAKREVENUE_URL_<OFFER_ID>` until the
- * live CrakRevenue tracking URL is pasted in.
  */
 export type Offer = {
   /** URL-safe unique id (used as a React key and anchor). */
   id: string;
   /** Display name of the external dating platform. */
   name: string;
-  /** Exact affiliate tracking URL, or a TODO_CRAKREVENUE_URL_* placeholder. */
+  /** Exact affiliate tracking URL supplied by CrakRevenue. */
   url: string;
   /** One or two sentence, non-explicit description. */
   description: string;
@@ -62,7 +60,7 @@ export const offers: Offer[] = [
   {
     id: "fuckfinder",
     name: "FuckFinder",
-    url: "https://t.datsk5.com/358917/7346?aff_sub5=SF_006OG000004lmDN",
+    url: "https://t.datsk9.com/358917/7346?aff_sub5=SF_006OG000004lmDN",
     description:
       "A straightforward adult dating platform for adults seeking casual, short-term connections.",
     features: ["Casual connections", "Fast browsing", "Discreet experience"],
@@ -75,7 +73,7 @@ export const offers: Offer[] = [
   {
     id: "realsexclub",
     name: "RealSexClub",
-    url: "https://t.datsk5.com/358917/7964?aff_sub5=SF_006OG000004lmDN",
+    url: "https://t.datsk9.com/358917/7964?aff_sub5=SF_006OG000004lmDN",
     description:
       "A casual adult dating platform for adults who want a direct, no-nonsense way to meet people online.",
     features: ["Casual dating focus", "Quick sign-up on the platform", "Mobile friendly"],
@@ -88,7 +86,7 @@ export const offers: Offer[] = [
   {
     id: "singleflirt",
     name: "Singleflirt",
-    url: "https://t.datsk5.com/358917/5528?aff_sub5=SF_006OG000004lmDN",
+    url: "https://t.datsk9.com/358917/5528?aff_sub5=SF_006OG000004lmDN",
     description:
       "A flirt-focused dating platform for singles who want easy, playful conversations and local matches.",
     features: ["Flirt focused chat", "Browse local singles", "Quick sign-up on the platform"],
@@ -101,7 +99,7 @@ export const offers: Offer[] = [
   {
     id: "fremdgehen69",
     name: "Fremdgehen69",
-    url: "https://t.datsk5.com/358917/5282/0?po=6456&aff_sub5=SF_006OG000004lmDN",
+    url: "https://t.datsk9.com/358917/5282/0?po=6456&aff_sub5=SF_006OG000004lmDN",
     description:
       "A discreet German-language adult dating platform for people open to private, no-strings encounters.",
     features: ["Discreet profiles", "German-speaking focus", "Private messaging"],
@@ -115,7 +113,7 @@ export const offers: Offer[] = [
   {
     id: "manfinder",
     name: "Manfinder",
-    url: "https://t.datsk5.com/358917/6488?aff_sub5=SF_006OG000004lmDN",
+    url: "https://t.datsk9.com/358917/6488?aff_sub5=SF_006OG000004lmDN",
     description:
       "A gay dating website for men who want to meet other men for dates, chats and connections.",
     features: ["Men seeking men", "Location based browsing", "Direct messaging"],
@@ -142,7 +140,7 @@ export const offers: Offer[] = [
   {
     id: "naughtycharm",
     name: "NaughtyCharm",
-    url: "TODO_CRAKREVENUE_URL_NAUGHTYCHARM", // CrakRevenue offer ID 10376
+    url: "https://t.datsk9.com/358917/10376/0?po=6456&aff_sub5=SF_006OG000004lmDN",
     description:
       "A flirty adult dating platform designed for playful conversations and relaxed connections.",
     features: ["Flirt focused messaging", "Relaxed atmosphere", "Browse nearby members"],
@@ -156,7 +154,7 @@ export const offers: Offer[] = [
   {
     id: "milffinder",
     name: "MilfFinder",
-    url: "TODO_CRAKREVENUE_URL_MILFFINDER", // CrakRevenue offer ID 7455
+    url: "https://t.datsk9.com/358917/4999?aff_sub5=SF_006OG000004lmDN",
     description:
       "A dating platform aimed at adults looking to meet experienced, mature women online.",
     features: ["Mature dating niche", "Search by preference", "Simple interface"],
@@ -183,7 +181,7 @@ export const offers: Offer[] = [
   {
     id: "grannyhunter",
     name: "Grannyhunter",
-    url: "TODO_CRAKREVENUE_URL_GRANNYHUNTER", // CrakRevenue offer ID 10090
+    url: "https://t.datsk9.com/358917/7570?aff_sub5=SF_006OG000004lmDN",
     description:
       "A senior-oriented adult dating platform for people interested in meeting older singles.",
     features: ["Senior dating niche", "Age focused search", "Easy to navigate"],
@@ -196,7 +194,7 @@ export const offers: Offer[] = [
   {
     id: "gaybloom",
     name: "GayBloom",
-    url: "TODO_CRAKREVENUE_URL_GAYBLOOM", // CrakRevenue offer ID 10576
+    url: "https://t.datsk9.com/358917/10378/0?po=6456&aff_sub5=SF_006OG000004lmDN",
     description:
       "A modern gay dating website with a fresh design and a focus on genuine conversations.",
     features: ["Modern design", "Conversation first", "Inclusive community"],
@@ -210,7 +208,7 @@ export const offers: Offer[] = [
   {
     id: "fetishpartner",
     name: "FetishPartner",
-    url: "TODO_CRAKREVENUE_URL_FETISHPARTNER", // CrakRevenue offer ID 7645
+    url: "https://t.datsk9.com/358917/5055?aff_sub5=SF_006OG000004lmDN",
     description:
       "An alternative lifestyle dating platform for open-minded adults with specific interests.",
     features: ["Alternative lifestyle niche", "Interest based matching", "Private profiles"],
@@ -223,7 +221,7 @@ export const offers: Offer[] = [
   {
     id: "dirtydating",
     name: "DirtyDating",
-    url: "TODO_CRAKREVENUE_URL_DIRTYDATING", // CrakRevenue offer ID 8043
+    url: "https://t.datsk9.com/358917/5421?aff_sub5=SF_006OG000004lmDN",
     description:
       "An adult dating website for adults who prefer a bold, casual approach to meeting people online.",
     features: ["Casual dating focus", "Bold, direct style", "Chat and browse"],
@@ -236,7 +234,7 @@ export const offers: Offer[] = [
   {
     id: "cheekycrush",
     name: "CheekyCrush",
-    url: "TODO_CRAKREVENUE_URL_CHEEKYCRUSH", // CrakRevenue offer ID 10079
+    url: "https://t.datsk9.com/358917/10377/0?po=6456&aff_sub5=SF_006OG000004lmDN",
     description:
       "A light-hearted flirt and dating platform for adults looking for fun, playful matches.",
     features: ["Playful matching", "Light-hearted vibe", "Simple sign-up on the platform"],
@@ -250,7 +248,7 @@ export const offers: Offer[] = [
   {
     id: "transdate",
     name: "TransDate",
-    url: "TODO_CRAKREVENUE_URL_TRANSDATE", // CrakRevenue offer ID 9144
+    url: "https://t.datsk9.com/358917/6497?aff_sub5=SF_006OG000004lmDN",
     description:
       "A trans-inclusive dating website welcoming transgender singles and the people who want to meet them.",
     features: ["Trans inclusive", "Respectful community", "Profile based discovery"],

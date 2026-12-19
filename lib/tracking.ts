@@ -47,6 +47,7 @@ const ALLOWED_PLACEMENTS = new Set([
   "header",
   "home_card",
   "sticky_mobile",
+  "review",
 ]);
 
 export type GoPlacement =
@@ -58,6 +59,7 @@ export type GoPlacement =
   | "home_card"
   | "header"
   | "sticky_mobile"
+  | "review"
   | "unknown";
 
 function normalizeCountry(value: string | null | undefined): string {
@@ -86,6 +88,8 @@ export function goHref(
 /**
  * Append CrakRevenue sub-IDs to a base affiliate URL without changing the
  * path or existing query keys (aff_sub5, po, etc.).
+ * Every live tracking URL already has query parameters, so sub-IDs are
+ * appended with `&`.
  */
 export function isLiveAffiliateUrl(baseUrl: string): boolean {
   try {
@@ -101,9 +105,11 @@ export function buildTrackedAffiliateUrl(
   country: string | null,
   placement: string | null,
 ): string {
-  const url = new URL(baseUrl);
-  url.searchParams.set("aff_sub2", "getdatefinder");
-  url.searchParams.set("aff_sub3", normalizeCountry(country));
-  url.searchParams.set("aff_sub4", normalizePlacement(placement));
-  return url.toString();
+  const separator = baseUrl.includes("?") ? "&" : "?";
+  const params = [
+    `aff_sub2=${encodeURIComponent("getdatefinder")}`,
+    `aff_sub3=${encodeURIComponent(normalizeCountry(country))}`,
+    `aff_sub4=${encodeURIComponent(normalizePlacement(placement))}`,
+  ].join("&");
+  return `${baseUrl}${separator}${params}`;
 }
